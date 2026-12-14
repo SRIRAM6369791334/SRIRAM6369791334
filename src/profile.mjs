@@ -1,156 +1,169 @@
-import { at, c, circle, fonts, group, lines, path, radius, rect, svg, trim, typography } from './svg.mjs';
-import { avatar, capsule, flare, glassCard, graduationCrystal, particles, ribbon } from './glass.mjs';
-import { divider, heading, icon, listEntry, metric, skillChip, timeline } from './components.mjs';
+import {at,c,group,lines,path,rect,typography as text,svg,circle,fonts} from './svg.mjs';
+import {avatar,glassCard,graduationCrystal,particles,ribbon,light,flare} from './glass.mjs';
+import {divider,heading,icon,orb} from './components.mjs';
 
-const compactCard = (box) => box.w < 400;
-const formatted = (number) => new Intl.NumberFormat('en-US').format(number);
-const usableProjects = (profile, data) => profile.projects
-  .filter(({ repo }) => data?.repos.some(({ name }) => name.toLowerCase() === repo.toLowerCase()));
+export const usableProjects = (profile,data) => profile.projects.filter(project =>
+  data.repos.some(repo => repo.name.toLowerCase() === project.repo.toLowerCase()));
 
-export function hero(def, material, box, profile, data) {
-  const compact = compactCard(box);
-  const { w, h } = box;
-  const track = data ? [
-    { label: 'Public repos', value: formatted(data.repos.length), symbol: 'folder' },
-    { label: 'Public stars', value: formatted(data.repos.reduce((total, repo) => total + repo.stars, 0)), symbol: 'star' },
-    { label: 'Contributions', value: formatted(data.days.reduce((total, day) => total + day.count, 0)), symbol: 'activity' },
-    { label: 'Active days', value: formatted(data.days.filter(({ count }) => count > 0).length), symbol: 'calendar' },
-  ] : [
-    { label: 'Focus', value: 'Web', symbol: 'code' },
-    { label: 'Focus', value: 'Data', symbol: 'database' },
-    { label: 'Focus', value: 'Automation', symbol: 'terminal' },
-    { label: 'Focus', value: 'Apps', symbol: 'layers' },
+export function stats(data) {
+  return [
+    ['github',data.repos.length,'Public repositories'],
+    ['git',data.days.reduce((sum,d)=>sum+d.count,0),'Contributions'],
+    ['star',data.repos.reduce((sum,r)=>sum+r.stars,0),'Stars received'],
+    ['activity',data.days.filter(d=>d.count).length,'Active days']
   ];
-  const x = compact ? 23 : 259;
-  const metricStart = compact ? 23 : w - 280;
-  const metricWidth = compact ? (w - 58) / 2 : 119;
-  const metricsY = compact ? 303 : 82;
-  const mainY = compact ? 219 : 133;
-  const stripText = compact ? `GitHub / ${profile.account}` : `GitHub    /    ${profile.account}`;
-  const clipping = def('hero-clip', 'clipPath', {}, rect(.5, .5, w - 1, h - 1, radius.hero));
-  const art = group(particles(material, w, h)
-    + ribbon(def, material, compact ? -22 : -22, compact ? 47 : 44, compact ? 403 : 1025, compact ? 157 : 253, .78)
-    + ribbon(def, material, compact ? 35 : 535, compact ? 217 : 124, compact ? 334 : 456, compact ? 114 : 108, .42)
-    + flare(w - 39, compact ? 57 : 43, compact ? 9 : 14, material),
-  { 'clip-path': clipping });
-
-  const identityStrip = capsule(material, 21, h - 56, w - 42, 34,
-    icon('github', 12, 8, 17) + typography(37, 22, stripText,
-      { size: compact ? 11.3 : 13.4, fill: c.pearl, family: fonts.mono })
-    + icon('pin', compact ? 245 : w - 151, 8, 16)
-    + typography(compact ? 266 : w - 126, 22, profile.location, { size: 12, fill: c.silver }),
-  'strong');
-
-  return glassCard(material, box, art
-    + avatar(material, compact ? w / 2 : 134, compact ? 103 : 143, compact ? 64 : 88, profile.monogram)
-    + typography(x, mainY, profile.name, {
-      size: compact ? 49 : 65, weight: 730, spacing: compact ? -2.8 : -3.9, fill: c.pearl,
-    })
-    + typography(x + 2, mainY + (compact ? 32 : 41), profile.role, { size: compact ? 18 : 23, fill: c.cyan, weight: 600 })
-    + lines(x + 2, mainY + (compact ? 55 : 73), profile.intro,
-      { size: compact ? 13.7 : 16, fill: c.silver }, compact ? 17 : 23)
-    + track.map((entry, i) => metric(material, metricStart + (i % 2) * (metricWidth + 12),
-      metricsY + Math.floor(i / 2) * 65, metricWidth, 55, entry)).join('')
-    + identityStrip, { hero: true, radius: radius.hero });
 }
 
-export function skills(material, box, profile) {
-  const compact = compactCard(box);
+function wrap(value,limit) {
+  const rows=[''];
+  for (const word of value.split(' ')) {
+    if ((rows.at(-1)+' '+word).length>limit) rows.push(word);
+    else rows[rows.length-1]=(rows.at(-1)+' '+word).trim();
+  }
+  return rows;
+}
 
-  const start = 24;
-  let y = 87;
-  const skills = profile.skills.map(({ name, items }, index) => {
-    const caption = typography(start, y, name, { size: 13, weight: 660, fill: c.silver });
-    y += 12;
-    let x = start;
-    let chips = '';
-    for (const [label, symbol] of items) {
-      const { width } = skillChip(material, 0, 0, label, symbol);
-      if (x + width > box.w - (compact ? 20 : 26)) {
-        x = start;
-        y += 27;
-      }
-      chips += skillChip(material, x, y, label, symbol).markup;
-      x += width + 6;
+function pill(m,x,y,w,h,body) {
+  const outline = {fill:m.capsule,stroke:m.spectrum,'stroke-width':1.4};
+  return at(x,y,rect(0,0,w,h,h/2,{...outline,filter:m.bloom,opacity:.55})
+    +rect(0,0,w,h,h/2,outline)+light(m,18,h-3,24,6)+body);
+}
+
+export function hero(def,m,b,p,data) {
+  const {w,h}=b;
+  const small=w<500;
+  const x=small?23:328;
+  const metrics=stats(data).map(([symbol,value,label],i)=>{
+    const left=small?18+(i%2)*161:w-258;
+    const top=small?351+Math.floor(i/2)*61:35+i*61;
+    return pill(m,left,top,small?155:223,53,
+      orb(m,symbol,small?24:40,26,small?18:23)
+      +text(small?48:82,22,value,{size:22,weight:700})
+      +text(small?48:82,43,label,{size:small?11:14}));
+  }).join('');
+  const strip=small?[[16,'pin',p.location],[102,'github',p.account]]:
+    [[42,'pin',p.location],[205,'github','github.com/'+p.account],[560,'code','Web development'],[764,'terminal','Automation']];
+  const info=strip.map(([left,symbol,label],i)=>
+    (i?path(`M${left-18} 14v16`,{stroke:c.silver}):'')
+    +icon(symbol,left,11,22,i%2?c.pink:c.cyan)+text(left+30,27,label,{size:small?13:15,weight:550})).join('');
+  const intro=wrap(p.intro.join(' '),small?45:51);
+  return glassCard(m,b,particles(m,w,h)
+    +ribbon(def,m,small?10:4,small?28:177,small?305:270,small?144:173,.94)
+    +avatar(m,small?w/2:169,small?89:148,small?65:119,p.monogram)
+    +text(x,small?178:41,p.studio,{size:small?12:16,spacing:3,weight:550})
+    +text(x-3,small?236:127,p.name,{size:small?49:74,spacing:small?0:1,weight:750,fill:m.spectrum,stroke:c.pearl,'stroke-width':.8})
+    +text(x,small?265:169,p.role.toUpperCase(),{size:small?13:18,spacing:small?.65:1.3,weight:550})
+    +lines(x,small?287:196,intro,{size:small?13.5:16.5},small?17:21)
+    +metrics+pill(m,small?16:46,h-61,w-(small?32:92),45,info)
+    +light(m,w*.57,3,54,10)+light(m,w*.79,h-5,65,11,true)
+    +flare(w*.57,4,8,m),{hero:true});
+}
+
+export function skills(m,b,p) {
+  let top=73;
+  let body=heading(m,'Skills & technologies','layers');
+  for(const category of p.skills) {
+    const inline=category.items.length===1;
+    body+=text(25,top,category.name,{size:14,weight:650});
+    let x=inline?116:25;
+    let y=inline?top-21:top+9;
+    for(const [label,symbol] of category.items) {
+      const name=label==='Tailwind CSS'?'Tailwind':label;
+      const width=Math.round(name.length*6+35+(['MySQL','HTML','PHP','VS Code'].includes(name)?6:0));
+      if(x+width>b.w-12) { x=25; y+=37; }
+      body+=rect(x,y,width,32,7,{fill:c.navy,'fill-opacity':.78,stroke:c.rim})
+        +icon(symbol,x+5,y+5,22,c.tech[symbol]??c.pearl)
+        +text(x+29,y+21,name,{size:12,weight:600});
+      x+=width+5;
     }
-    y += 47;
-    return caption + chips + (index < profile.skills.length - 1 ? divider(start, y - 18, box.w - start * 2) : '');
+    top=y+(inline?54:56);
+  }
+  return glassCard(m,b,body);
+}
+
+function node(m,x,y) {
+  return circle(x,y,11,{fill:m.prism,class:'node-light'})
+    +circle(x,y,6.4,{fill:m.spectrum,stroke:c.pearl,'stroke-width':1.4});
+}
+
+export function experience(m,b,p,def) {
+  const small=b.w<400;
+  const left=small?19:41;
+  const start=small?79:94;
+  const step=small?91:82;
+  const body=p.experience.map((entry,i)=>{
+    const y=start+i*step;
+    const x=small?87:173;
+    return node(m,left,y)+orb(m,entry.icon,small?55:111,y+3,small?21:29)
+      +text(x,y,entry.role,{size:small?15.3:19,weight:650})
+      +lines(x,y+21,[entry.organization,entry.detail,entry.date].filter(Boolean),{size:small?13:14.5},18)
+      +(i<2?divider(x,y+54,b.w-x-25):'');
   }).join('');
-  return glassCard(material, box, heading(material, 'Skills', 'code') + skills);
+  return glassCard(m,b,heading(m,'Experience timeline','terminal')
+    +path(`M${left} ${start}v${step*2}`,{stroke:c.lavender,'stroke-width':1.7})
+    +ribbon(def,m,b.w-237,b.h-87,225,82,.98)+body);
 }
 
-export function experience(material, box, profile) {
-  const entries = profile.experience;
-  const hasDates = entries.some(({ date }) => date);
-  const duration = Math.max(0, entries.length - 1) * (hasDates ? 78 : 71);
-  const height = box.h;
-  return glassCard(material, box, heading(material, 'Experience', 'layers')
-    + timeline(material, 26, 85, duration, entries)
-    + divider(24, height - 43, box.w - 48)
-    + typography(24, height - 22, 'Web applications and full-stack development', { size: 13, fill: c.silver }));
-}
-
-export function education(def, material, box, profile) {
-  const { degree, institution, period, metrics } = profile.education;
-  const compact = compactCard(box);
-  const crystal = graduationCrystal(def, material, box.w - (compact ? 93 : 154), compact ? 20 : 54, compact ? 64 : 112);
-  return glassCard(material, box, crystal + heading(material, 'Education', 'education')
-    + typography(24, 79, period, { size: 11, fill: c.lavender, family: fonts.mono, spacing: 1.5 })
-    + typography(24, 108, degree, { size: compact ? 16.4 : 19.2, weight: 650 })
-    + typography(24, 130, institution, { size: 13.5, fill: c.silver })
-    + metrics.map(([label, value], i) => capsule(material, 24 + i * 84, 145, 77, 22,
-      typography(8, 15, `${label} ${value}`, { size: 11, fill: c.pearl, family: fonts.mono }))).join(''));
-}
-
-export function certifications(material, box, profile) {
-  const entries = profile.certifications.length ? profile.certifications : profile.training;
-  return glassCard(material, box, heading(material, profile.certifications.length ? 'Certifications' : 'Training', 'badge')
-    + entries.map((entry, i) => {
-      const words = entry.split(' ');
-      const label = box.w < 300 && entry.length > 25 ? words.slice(0, -1).join(' ') : entry;
-      return listEntry(material, 24, 88 + 46 * i, label, label === entry ? null : words.at(-1), { size: 13.5 });
-    }).join(''));
-}
-
-export function projects(material, box, profile, data) {
-  const items = usableProjects(profile, data);
-  return glassCard(material, box, heading(material, 'Selected projects', 'folder')
-    + (items.length
-      ? items.map(({ name, category }, i) => {
-        const y = 91 + i * (box.w < 400 ? 47 : 61);
-        return listEntry(material, 25, y, name, category, { symbol: 'folder', size: 15 })
-          + (i < items.length - 1 ? divider(48, y + (box.w < 400 ? 28 : 36), box.w - 73) : '');
-      }).join('')
-      : typography(24, 87, 'Public project data is unavailable.', { size: 14, fill: c.silver })));
-}
-
-export function strengths(material, box, profile) {
-  const list = profile.strengths.map((item, i) => listEntry(material, 24, 88 + i * 25,
-    item, null, { size: 13.5 })).join('');
-  return glassCard(material, box, heading(material, 'Strengths', 'prism') + list);
-}
-
-export function achievements(material, box, profile) {
-  const list = profile.milestones.map((item, i) => {
-    const narrow = box.w < 300 && item.length > 27;
-    const label = narrow ? item.split(' ').slice(0,2).join(' ') : item;
-    const detail = narrow ? item.split(' ').slice(2).join(' ') : null;
-    return listEntry(material, 24, 91 + i * (box.w < 300 ? 60 : 34), label, detail, { symbol: 'star', size: 14 });
+export function education(def,m,b,p) {
+  const small=b.w<400;
+  const e=p.education;
+  const entries=[e.degree,'Higher secondary','Secondary school'];
+  const rows=entries.map((label,i)=>{
+    const y=(small?100:74)+i*36;
+    const x=small?35:159;
+    const score=b.w-(small?108:277);
+    const [tag,value]=e.metrics[i];
+    return node(m,small?19:39,y-5)
+      +text(x,y,small&&i===0?'B.E. Computer Science':label,{size:small?13:14.4,weight:550})
+      +rect(score,y-20,91,26,6,{fill:c.navy,stroke:m.spectrum})
+      +text(score+45,y-2,tag+' '+value,{size:13,weight:600,anchor:'middle'})
+      +(i<2?divider(x,y+11,score-x+90):'');
   }).join('');
-  return glassCard(material, box, heading(material, 'Milestones', 'star') + list);
+  return glassCard(m,b,heading(m,'Education','education')
+    +text(small?35:60,small?70:74,e.period,{size:14,weight:600})
+    +path(small?'M19 95v72':'M39 69v72',{stroke:c.lavender})
+    +rows+graduationCrystal(def,m,b.w-(small?86:163),small?10:18,small?58:134));
 }
 
-export function signature(def, material, box, profile) {
-  const compact = compactCard(box);
-  const clip = def('signature-clip', 'clipPath', {}, rect(1, 1, box.w - 2, box.h - 2, radius.panel));
-  const glow = group(ribbon(def, material, compact ? 84 : box.w - 520, -27,
-    compact ? 317 : 536, box.h + 31, compact ? .52 : .96), { 'clip-path': clip });
-  const quote = compact && profile.signature.includes('. Automate')
-    ? profile.signature.replace('. Automate', '.|Automate').split('|') : [profile.signature];
-  return glassCard(material, box, glow + flare(32, compact ? 31 : 56, 12, material)
-    + lines(55, compact ? 45 : 69, quote, {
-      size: compact ? 21 : 29, family: fonts.signature, italic: true, fill: c.pearl,
-    }, 26));
+function list(m,b,title,symbol,items) {
+  const step=(b.h-59)/items.length;
+  return glassCard(m,b,heading(m,title,symbol)+items.map(([glyph,label,detail],i)=>{
+    const y=67+i*step;
+    return orb(m,glyph,42,y+5,18)
+      +text(73,y+2,label,{size:14,weight:650})
+      +text(73,y+20,detail,{size:13.2})
+      +(i?divider(72,y-14,b.w-101):'');
+  }).join(''));
 }
 
-export { usableProjects };
+export function training(m,b,p) {
+  const items=[...p.certifications,...p.training].map((title,i)=>[i?'python':'layers',title.replace(/ internship$/,''),title.endsWith('internship')?'Internship':'Certification']);
+  items.push(['terminal','Developer tools',p.skills.at(-1).items.map(item=>item[0]).join(' · ')]);
+  return list(m,b,'Training & tools','badge',items);
+}
+
+export function projects(m,b,p,data) {
+  const items=usableProjects(p,data).slice(0,3).map(({name,category},i)=>[['code','database','layers'][i],name,category]);
+  if (!items.length) items.push(['code','Web development',p.strengths[0]]);
+  return list(m,b,'Projects & strengths','star',items);
+}
+
+export function achievements(m,b,p,data) {
+  return list(m,b,'Achievements','star',[
+    ['github','GitHub contributor',stats(data)[1][1]+' visible contributions'],
+    ['education','Engineering graduate',p.education.institution],
+    ['layers','Full-stack development',p.strengths[1]],
+    ['terminal','Software quality',p.strengths[2]]
+  ]);
+}
+
+export function signature(def,m,b,p) {
+  const small=b.w<400;
+  const quotes=small?wrap(p.signature.replaceAll('\n',' '),26):p.signature.split('\n');
+  const offset=small?8:50;
+  return glassCard(m,b,pill(m,offset,2,b.w-2*offset,b.h-4,
+    [0,1].map(i=>text(i?b.w-2*offset-(small?30:86):small?11:42,small?56:64,i?'”':'“',
+      {size:small?32:62,fill:m.spectrum,family:fonts.signature})).join('')
+    +lines((b.w-2*offset)/2,small?28:27,quotes.map(q=>q.toUpperCase()),
+      {size:small?13:18,spacing:small?1:3,weight:650,anchor:'middle',fill:m.spectrum},small?21:27)));
+}

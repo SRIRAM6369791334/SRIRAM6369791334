@@ -1,5 +1,5 @@
-import { at, c, circle, fonts, group, path, rect, stroke, svg, typography } from './svg.mjs';
-import { capsule } from './glass.mjs';
+import { at, c, circle, path, stroke, typography } from './svg.mjs';
+
 
 const glyphs = {
   code: 'M 8 6 2 12 8 18 M 16 6 22 12 16 18 M 14 4 10 20',
@@ -36,60 +36,19 @@ export function icon(name, x, y, size = 20, color = c.cyan) {
   }));
 }
 
-export function glyphBadge(material, name, x, y, size = 32) {
-  return capsule(material, x, y, size, size, icon(name, size * .25, size * .25, size * .50), 'strong');
+export function orb(m,name,x,y,r) {
+  return at(x,y,circle(0,0,r,{fill:m.lens,stroke:m.rim,'stroke-width':3,filter:m.bloom})
+    +circle(0,0,r,{fill:m.lens,stroke:m.spectrum,'stroke-width':1.4})
+    +icon(name,-r*.56,-r*.56,r*1.12,c.tech[name]??c.lavender));
 }
 
-export function heading(material, title, symbol, x = 23, y = 25) {
-  return glyphBadge(material, symbol, x, y)
-    + typography(x + 41, y + 24, title, { size: 24, weight: 660, spacing: -.65 });
+export function heading(m,title,symbol) {
+  const size=title.length>20?16:17;
+  return icon(symbol,28,12,32,m.spectrum)
+    + typography(76,33,title.toUpperCase(),{size,weight:650,spacing:.7})
+    +path('M76 45l220 .1',{stroke:m.edge,'stroke-width':1.4});
 }
 
-export function divider(x, y, width) {
-  return path(`M ${x} ${y}h${width}`, { stroke: c.rim, opacity: .4, 'stroke-width': 1 });
-}
-
-export function metric(material, x, y, w, h, { label, value, symbol }) {
-  return capsule(material, x, y, w, h,
-    icon(symbol, 10, 10, 13)
-    + typography(28, 20, label, { size: 10.5, fill: c.silver, weight: 550 })
-    + typography(11, h - 10, value, { size: 22, weight: 680, family: fonts.mono, spacing: -.6 }), 'strong');
-}
-
-export function skillChip(material, x, y, label, symbol) {
-  const width = Math.max(40, Math.round(label.length * 6.8 + 32));
-  return {
-    width, markup: capsule(material, x, y, width, 23, icon(symbol, 5, 5, 13)
-      + typography(22, 16, label, { size: label.length > 9 ? 11 : 12, weight: 530 })),
-  };
-}
-
-export function timeline(material, x, y, length, entries) {
-  const spacing = length / Math.max(1, entries.length - 1);
-  const connector = path(`M 15 14 l .1 ${spacing * (entries.length - 1)}`,
-    { stroke: material.rim, opacity: .78, 'stroke-width': 1.3 });
-  const nodes = entries.map(({ role, organization, detail, date, icon: name }, index) => {
-    const dy = index * spacing;
-    return at(0, dy, circle(15, 14, 14, { fill: c.navy, stroke: material.rim })
-      + circle(15, 14, 13, { fill: material.light, class: 'node-light' })
-      + icon(name, 7, 6, 16)
-      + typography(42, 12, role, { size: 16, weight: 650 })
-      + (organization ? typography(42, 32, organization, { size: 13.5, fill: c.cyan }) : '')
-      + typography(42, organization ? 50 : 34, detail, { size: 13, fill: c.silver })
-      + (date ? typography(42, organization ? 66 : 51, date, { size: 10, fill: c.lavender, family: fonts.mono }) : '')
-    );
-  }).join('');
-  return at(x, y, connector + nodes);
-}
-
-export function listEntry(material, x, y, label, description, options = {}) {
-  const { symbol = 'prism', size = 14, color = c.pearl } = options;
-  return icon(symbol, x, y - 12, 15, c.lavender)
-    + typography(x + 23, y, label, { size, fill: color, weight: 560 })
-    + (description ? typography(x + 23, y + 18, description, { size: 12.5, fill: c.silver }) : '');
-}
-
-export function progressBar(material, x, y, w, h, ratio) {
-  return rect(x, y, w, h, h / 2, { fill: c.cell })
-    + (ratio ? rect(x, y, Math.max(h, w * ratio), h, h / 2, { fill: material.spectrum, opacity: .91 }) : '');
+export function divider(x,y,width) {
+  return path(`M${x} ${y}h${width}`,{stroke:c.rim,opacity:.64});
 }

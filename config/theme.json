@@ -1,21 +1,137 @@
 {
   "colors": {
-    "black": "#05060D", "navy": "#0A1025", "indigo": "#151B35", "glass": "#202A49",
-    "cyan": "#6EE7F9", "lavender": "#B8A5F5", "pink": "#F0B8EB", "pearl": "#F4F5FF",
-    "silver": "#B6C0D6", "rim": "#58678D", "void": "#02030A",
-    "sky": "#4670AD", "violet": "#7057A3", "cell": "#222D49"
+    "black": "#02040B",
+    "navy": "#020D20",
+    "indigo": "#09142C",
+    "glass": "#22345A",
+    "cyan": "#47EFFF",
+    "lavender": "#D5A6FF",
+    "pink": "#FF94FF",
+    "pearl": "#F4F5FF",
+    "silver": "#B6C0D6",
+    "rim": "#58678D",
+    "void": "#02030A",
+    "sky": "#3278E8",
+    "violet": "#9752FF",
+    "cell": "#222D49",
+    "tech": {
+      "html": "#FF6128",
+      "css": "#36B7FF",
+      "js": "#FFDA31",
+      "react": "#00E5FF",
+      "wind": "#20D8EA",
+      "php": "#AC97FF",
+      "laravel": "#FF493E",
+      "node": "#6BEC51",
+      "python": "#FFD841",
+      "git": "#FF6634",
+      "vscode": "#22A8FF",
+      "github": "#FFFFFF"
+    }
   },
   "fonts": {
-    "body": "Segoe UI, Helvetica Neue, Arial, sans-serif",
+    "body": "Segoe UI, Arial, sans-serif",
     "mono": "Consolas, Menlo, monospace",
     "signature": "Georgia, Times New Roman, serif"
   },
-  "type": { "meta": 11, "body": 14, "label": 14, "section": 24, "display": 66 },
-  "layout": { "wide": 1000, "compact": 380, "rail": 10, "gap": 16, "padding": 24 },
-  "radius": { "hero": 29, "panel": 23, "capsule": 11 },
-  "stroke": { "outer": 1.2, "inner": 1, "icon": 1.5 },
-  "opacity": { "ambient": 0.75, "grain": 0.32, "rim": 0.74, "shadow": 0.76 },
-  "motion": { "shine": "4.6s", "float": "4.5s", "snake": "4.8s", "easing": "cubic-bezier(.35,.05,.35,1)" },
-  "glassStops": [[0,"glass",0.98],[0.32,"indigo",0.98],[0.70,"navy",1],[1,"indigo",1]],
-  "rimStops": [[0,"pearl",0.94],[0.13,"cyan",0.85],[0.38,"rim",0.62],[0.67,"lavender",0.72],[0.84,"pink",0.83],[1,"sky",0.66]]
+  "type": {
+    "meta": 11,
+    "body": 14,
+    "label": 14,
+    "section": 24,
+    "display": 66
+  },
+  "layout": {
+    "wide": 1086,
+    "compact": 380,
+    "rail": 24,
+    "gap": 14,
+    "padding": 24
+  },
+  "radius": {
+    "hero": 29,
+    "panel": 27,
+    "capsule": 11
+  },
+  "stroke": {
+    "outer": 1.2,
+    "inner": 1,
+    "icon": 1.5
+  },
+  "opacity": {
+    "ambient": 0.75,
+    "grain": 0.32,
+    "rim": 0.74,
+    "shadow": 0.76
+  },
+  "motion": {
+    "shine": "4.6s",
+    "float": "4.5s",
+    "snake": "4.8s",
+    "easing": "cubic-bezier(.35,.05,.35,1)"
+  },
+  "glassStops": [
+    [
+      0,
+      "glass",
+      0.98
+    ],
+    [
+      0.32,
+      "indigo",
+      0.98
+    ],
+    [
+      0.7,
+      "navy",
+      1
+    ],
+    [
+      1,
+      "indigo",
+      1
+    ]
+  ],
+  "rimStops": [
+    [
+      0,
+      "pearl"
+    ],
+    [
+      0.055,
+      "cyan"
+    ],
+    [
+      0.16,
+      "lavender"
+    ],
+    [
+      0.26,
+      "pink"
+    ],
+    [
+      0.39,
+      "sky"
+    ],
+    [
+      0.5,
+      "cyan"
+    ],
+    [
+      0.62,
+      "pearl"
+    ],
+    [
+      0.73,
+      "violet"
+    ],
+    [
+      0.85,
+      "pink"
+    ],
+    [
+      1,
+      "cyan"
+    ]
+  ]
 }

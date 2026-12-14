@@ -1,41 +1,7 @@
-import {c, fonts, path, rect, group, typography as text, trim} from './svg.mjs';
-import {heading, progressBar, divider} from './components.mjs';
+import {c,fonts,path,rect,group,typography as text,trim,circle} from './svg.mjs';
+import {heading,divider,icon} from './components.mjs';
 import {glassCard} from './glass.mjs';
-
-export function languages(m, box, data) {
-  const known = data.repos.filter(r => r.language);
-  const counts = Object.entries(Object.groupBy(known,r => r.language))
-    .sort((a,b) => b[1].length - a[1].length).slice(0,4);
-  return glassCard(m,box,heading(m,'Languages','language')
-    + text(24,78,'Primary language by public repository',{size:13,fill:c.silver})
-    + counts.map(([name,rows],i) => {
-      const y = 101 + i*21;
-      return text(24,y,trim(name,12),{size:13})
-        + progressBar(m,128,y-8,box.w-194,6,rows.length/known.length)
-        + text(box.w-24,y,rows.length,{anchor:'end',size:13,family:fonts.mono});
-    }).join(''));
-}
-
-export function activity(m,box,data) {
-  const {days} = data;
-  const small = box.w < 400;
-  const months = Object.entries(Object.groupBy(days,d => d.date.slice(0,7)));
-  const values = months.map(([,entries]) => entries.reduce((sum,d) => sum+d.count,0));
-  const step = (box.w-44)/months.length;
-  const total = days.reduce((sum,d) => sum+d.count,0);
-  const chart = months.map(([month],i) => {
-    const x = 22 + step*(i+.5);
-    const h = Math.round(69*values[i]/Math.max(1,...values));
-    const label = new Date(month+'-01').toLocaleString('en-US',{month:'short',timeZone:'UTC'});
-    return (h ? rect(x-step*.26,203-h,step*.52,h,3,{fill:m.spectrum}) : '')
-      + text(x,194-h,values[i],{size:small?10:14,anchor:'middle'})
-      + text(x,222,label,{size:small?10:13,anchor:'middle',fill:c.silver});
-  }).join('');
-  return glassCard(m,box,heading(m,'GitHub activity','activity')
-    + text(24,83,total.toLocaleString('en-US')+' visible contributions',{size:18,weight:600})
-    + text(24,104,days[0].date+'  —  '+days.at(-1).date,{family:fonts.mono,size:13,fill:c.silver})
-    + chart);
-}
+import {stats} from './profile.mjs';
 
 export function contributionCity(m,box,{days}) {
   const peak = Math.max(1,...days.map(d => d.count));
@@ -88,4 +54,66 @@ export function repositoryIndex(m,box,data) {
         + text(box.w-24,y,repo.pushed.slice(0,10),{size:12,fill:c.silver,family:fonts.mono,anchor:'end'})
         + (i<rows.length-1?divider(24,y+12,box.w-48):'');
     }).join(''));
+}
+
+function breakdown(data) {
+  const repos=data.repos.filter(r=>r.language);
+  return Object.entries(Object.groupBy(repos,r=>r.language))
+    .map(([name,rows])=>({name,total:rows.length,share:rows.length/repos.length}))
+    .sort((a,b)=>b.total-a.total);
+}
+
+export function languages(m,b,data) {
+  const rows=breakdown(data).slice(0,3).map(({name,total},i)=>{
+    const y=77+i*35;
+    return text(36,y,name,{size:17,weight:600})
+      +text(285,y,total+' repos',{size:14,anchor:'end'})
+      +circle(308,y-6,8,{fill:m.spectrum,stroke:c.pearl});
+  });
+  return glassCard(m,b,heading(m,'Languages','language')+rows.join(''));
+}
+
+export function summary(m,b,data) {
+  return glassCard(m,b,heading(m,'GitHub analytics','github')
+    +stats(data).slice(0,3).map(([symbol,value],i)=>{
+      const x=(i+.5)*b.w/3;
+      return icon(symbol,x-12,59,24,c.pearl)
+        +text(x,101,['Repos','Contributions','Stars'][i],{size:13,anchor:'middle'})
+        +text(x,137,value,{size:23,weight:700,anchor:'middle'})
+        +(i?path('M'+(x-b.w/6)+' 80v48',{stroke:c.rim}):'');
+    }).join(''));
+}
+
+export function distribution(m,b,data) {
+  const rows=breakdown(data);
+  const colors=[c.cyan,c.pink,c.violet,'#FFD748','#13B6DD',c.lavender];
+  let start=0;
+  const chart=rows.slice(0,6).map(({name,share},i)=>{
+    const x=94+(i%2)*116;
+    const y=81+Math.floor(i/2)*29;
+    const arc=circle(54,104,29,{fill:'none',stroke:colors[i],'stroke-width':12,
+      pathLength:100,'stroke-dasharray':(share*100)+' 100','stroke-dashoffset':-start});
+    start+=share*100;
+    return arc+circle(x,y-4,5,{fill:colors[i]})
+      +text(x+10,y,trim(name,10),{size:11})+text(x+104,y,(share*100).toFixed(1)+'%',{size:11,anchor:'end'});
+  }).join('');
+  return glassCard(m,b,heading(m,'Top languages','layers')
+    +circle(54,104,29,{fill:'none',stroke:c.rim,'stroke-width':12})+icon('code',43,93,22)+chart);
+}
+
+export function calendar(m,b,data) {
+  const days=data.days.slice(-168);
+  const offset=new Date(days[0].date).getUTCDay();
+  const peak=Math.max(...days.map(d=>d.count),1);
+  const cells=days.map(({date,count},i)=>{
+    const col=Math.floor((i+offset)/7);
+    const row=(i+offset)%7;
+    const x=42+col*11.4;
+    const y=75+row*11;
+    const label=new Date(date).toLocaleString('en-US',{month:'short',timeZone:'UTC'});
+    return rect(x.toFixed(1),y,9.3,9.3,1.4,{fill:count?'#18F67C':'#073E3B',opacity:count?.35+.65*Math.sqrt(count/peak):1})
+      +(date.endsWith('-01')&&col<24?text(x,65,label,{size:11}):'');
+  }).join('');
+  return glassCard(m,b,heading(m,'Contributions','activity')+cells+
+    ['Mon','Wed','Fri'].map((label,i)=>text(13,94+i*22,label,{size:10})).join(''));
 }

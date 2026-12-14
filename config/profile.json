@@ -2,34 +2,167 @@
   "account": "SRIRAM6369791334",
   "name": "SRIRAM P.",
   "monogram": "SP",
-  "role": "Full-stack developer",
-  "intro": ["I build web applications, data systems", "and automation workflows."],
+  "role": "Full-stack developer  |  AI explorer",
+  "intro": [
+    "I build web applications and automation workflows.",
+    "I work across the stack, from responsive interfaces to databases, and explore AI agents."
+  ],
   "location": "India",
-  "signature": "Design. Engineer. Automate. Keep learning.",
+  "signature": "Design with purpose. Engineer with precision.\nAutomate with intelligence.",
   "skills": [
-    {"name":"Frontend","icon":"code","items":[["HTML","html"],["CSS","css"],["JavaScript","js"],["React","react"],["Tailwind CSS","wind"]]},
-    {"name":"Backend","icon":"layers","items":[["PHP","php"],["Laravel","laravel"],["Node.js","node"],["Python","python"]]},
-    {"name":"Database","icon":"database","items":[["MySQL","database"]]},
-    {"name":"Developer tools","icon":"terminal","items":[["Git","git"],["GitHub","github"],["VS Code","vscode"]]}
+    {
+      "name": "Frontend",
+      "icon": "code",
+      "items": [
+        [
+          "HTML",
+          "html"
+        ],
+        [
+          "CSS",
+          "css"
+        ],
+        [
+          "JavaScript",
+          "js"
+        ],
+        [
+          "React",
+          "react"
+        ],
+        [
+          "Tailwind CSS",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "name": "Backend",
+      "icon": "layers",
+      "items": [
+        [
+          "PHP",
+          "php"
+        ],
+        [
+          "Laravel",
+          "laravel"
+        ],
+        [
+          "Node.js",
+          "node"
+        ],
+        [
+          "Python",
+          "python"
+        ]
+      ]
+    },
+    {
+      "name": "Database",
+      "icon": "database",
+      "items": [
+        [
+          "MySQL",
+          "database"
+        ]
+      ]
+    },
+    {
+      "name": "Developer tools",
+      "icon": "terminal",
+      "items": [
+        [
+          "Git",
+          "git"
+        ],
+        [
+          "GitHub",
+          "github"
+        ],
+        [
+          "VS Code",
+          "vscode"
+        ]
+      ]
+    }
   ],
   "experience": [
-    {"role":"Junior Web Developer","organization":"Sai Techno Solutions","detail":"Full-stack application development","icon":"code"},
-    {"role":"Full-stack Development Intern","organization":"KICE INFOSYSTEMS","detail":"Web application development","icon":"layers"},
-    {"role":"Python Internship","detail":"Bus ticket booking website","icon":"python"}
+    {
+      "role": "Junior Web Developer",
+      "organization": "Sai Techno Solutions",
+      "detail": "Full-stack application development",
+      "icon": "code"
+    },
+    {
+      "role": "Full-stack Development Intern",
+      "organization": "KICE INFOSYSTEMS",
+      "detail": "Web application development",
+      "icon": "layers"
+    },
+    {
+      "role": "Python Internship",
+      "detail": "Bus ticket booking website",
+      "icon": "python"
+    }
   ],
   "languages": [],
   "education": {
-    "degree":"B.E. Computer Science & Engineering","institution":"SNS College of Technology","period":"2021–2025",
-    "metrics":[["CGPA","7.57"],["HSC","87.1%"],["SSLC","86.2%"]]
+    "degree": "B.E. Computer Science & Engineering",
+    "institution": "SNS College of Technology",
+    "period": "2021–2025",
+    "metrics": [
+      [
+        "CGPA",
+        "7.57"
+      ],
+      [
+        "HSC",
+        "87.1%"
+      ],
+      [
+        "SSLC",
+        "86.2%"
+      ]
+    ]
   },
   "certifications": [],
-  "training":["Full-stack development internship","Python internship"],
-  "projects":[
-    {"repo":"portfolio","name":"Portfolio","category":"Photography portfolio"},
-    {"repo":"customer-management-app","name":"Customer Management App","category":"Application development"},
-    {"repo":"glassmorphism-dashboard","name":"Glassmorphism Dashboard","category":"Full-stack development"},
-    {"repo":"SRIRAM6369791334","name":"GitHub Profile","category":"Profile graphics automation"}
+  "training": [
+    "Full-stack development internship",
+    "Python internship"
   ],
-  "strengths":["Responsive interfaces","Application architecture","Testing and debugging"],
-  "milestones":["Computer Science & Engineering graduate","Python internship","Full-stack development internship","Junior web developer"]
+  "projects": [
+    {
+      "repo": "portfolio",
+      "name": "Portfolio",
+      "category": "Photography portfolio"
+    },
+    {
+      "repo": "customer-management-app",
+      "name": "Customer Management App",
+      "category": "Application development"
+    },
+    {
+      "repo": "glassmorphism-dashboard",
+      "name": "Glassmorphism Dashboard",
+      "category": "Full-stack development"
+    },
+    {
+      "repo": "SRIRAM6369791334",
+      "name": "GitHub Profile",
+      "category": "Profile graphics automation"
+    }
+  ],
+  "strengths": [
+    "Responsive interfaces",
+    "Application architecture",
+    "Testing and debugging"
+  ],
+  "milestones": [
+    "Computer Science & Engineering graduate",
+    "Python internship",
+    "Full-stack development internship",
+    "Junior web developer"
+  ],
+  "studio": "SR / ENGINEERING STUDIO"
 }

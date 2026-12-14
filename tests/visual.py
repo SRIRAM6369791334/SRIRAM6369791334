@@ -10,10 +10,12 @@ with sync_playwright() as driver:
     for width in [320,375,390,768,1024]:
         page.set_viewport_size({"width":width,"height":800})
         page.goto(Path("preview/index.html").resolve().as_uri())
+        page.locator("summary").first.click()
         page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
         assert page.locator("img").count()==7
         assert page.evaluate("document.body.scrollWidth")<=width
         page.screenshot(path=output/f"{width}.png",full_page=True)
+    failures = []
     for asset in Path("assets/generated").glob("*.svg"):
         if asset.stem.endswith(("-light","-dark")) or asset.stem=="missions":
             continue
@@ -33,9 +35,11 @@ with sync_playwright() as driver:
           }
           return issues;
         }""")
-        assert not issues, (asset, issues)
+        if issues:
+            failures.append((asset.name, issues))
         assert page.evaluate("document.getAnimations().length")==0
     page.emulate_media(reduced_motion="no-preference")
     page.goto(Path("assets/generated/snake.svg").resolve().as_uri())
     assert page.evaluate("document.getAnimations().length")>0
     browser.close()
+    assert not failures, failures

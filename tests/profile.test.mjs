@@ -25,10 +25,10 @@ test('reproducible layouts with complete calendar and local navigation',()=>{
     const assets = compose(p,data,small);
     assert.deepEqual(assets,compose(p,data,small));
     Object.values(assets).forEach(checkSvg);
-    assert(assets.city.includes('Contribution city'));
+    assert(assets.city.includes('CONTRIBUTION CITY'));
     assert(assets.snake.match(/<rect /g).length>=data.days.length);
     assert(assets.snake.includes('prefers-reduced-motion'));
-    assert(assets.activity.includes('Recent repositories'));
+    assert(assets.snake.includes('RECENT REPOSITORIES'));
   }
 });
 test('removed projects disappear from cards and links',()=>{

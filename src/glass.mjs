@@ -13,35 +13,43 @@ export function glassMaterial(def) {
   const texture = def('material-grain', 'pattern', { width: 8, height: 8, patternUnits: 'userSpaceOnUse' },
     circle(2, 2, .45, { fill: c.pearl, opacity: .16 }) + circle(6, 5, .34, { fill: c.lavender, opacity: .11 }));
   const aura = gradient(def, 'aura', [[0,'sky',.48],[.45,'violet',.19],[1,'violet',0]], {}, 'radialGradient');
-  const spectrum = gradient(def, 'spectrum', [[0,'pearl'],[.22,'cyan'],[.48,'sky'],[.66,'lavender'],[.83,'pink'],[1,'pearl']],
-    { x2: '1', y2: '.85' });
+  const spectrum = gradient(def, 'spectrum', [[0,'pearl'],[.25,'cyan'],[.47,'lavender'],[.64,'pink'],[.83,'pearl'],[1,'cyan']],
+    { x2: '.22', y2: '1' });
+  const prism = gradient(def,'prism-light',[[0,'pearl'],[.15,'pink'],[.38,'violet',.7],[.67,'sky',.22],[1,'cyan',0]],{},'radialGradient');
+  const ice = gradient(def,'ice-light',[[0,'pearl'],[.08,'cyan'],[.36,'sky',.65],[1,'sky',0]],{},'radialGradient');
+  const lens = gradient(def,'lens',[[0,'navy'],[.6,'indigo'],[.86,'glass'],[1,'lavender',.55]],{},'radialGradient');
+  const capsule = gradient(def,'capsule',[[0,'pearl',.62],[.09,'sky',.42],[.34,'indigo',.92],[.66,'navy',.96],[.9,'glass',.9],[1,'lavender',.62]],{x2:'.06',y2:'1'});
   const bloom = def('rim-bloom', 'filter', { x: '-25%', y: '-100%', width: '150%', height: '300%',
     'color-interpolation-filters': 'sRGB' }, svg('feGaussianBlur', { stdDeviation: '5' }));
-  return { fill, rim, light, reflection, shadow, edge, texture, aura, spectrum, bloom };
+  return { capsule, prism, ice, lens, fill, rim, light, reflection, shadow, edge, texture, aura, spectrum, bloom };
 }
 
-export function glassCard(material, box, body, options = {}) {
-  const { x = 0, y = 0, w, h } = box;
-  const r = options.radius ?? radius.panel;
-  const inset = (n, attributes) => rect(n, n, w - n * 2, h - n * 2, r - n, attributes);
-  const edge = `M ${r} 2 L ${w * .61} 2.2`;
-  const corner = `M ${w - 2} ${h * .66} V ${h - r} Q ${w - 2} ${h - 2} ${w - r} ${h - 2} H ${w * .72}`;
-  return at(x, y,
-    rect(1, 3, w - 2, h + 3, r, { fill: c.void, opacity: opacity.shadow })
-    + rect(.3, .3, w - .6, h - .6, r, { fill: 'none', stroke: material.rim, 'stroke-width': 3, opacity: .14 })
-    + inset(0, { fill: material.fill })
-    + inset(0, { fill: material.light, opacity: opacity.ambient })
-    + inset(0, { fill: material.shadow })
-    + inset(0, { fill: material.reflection, opacity: options.hero ? .7 : .48 })
-    + inset(1, { fill: material.texture, opacity: opacity.grain })
-    + inset(.6, { fill: 'none', stroke: material.rim, 'stroke-width': stroke.outer, opacity: opacity.rim })
-    + inset(4, { fill: 'none', stroke: c.rim, 'stroke-width': stroke.inner, opacity: .29 })
-    + path(edge, { fill: 'none', stroke: material.edge, 'stroke-width': 1.8, opacity: .8 })
-    + path(corner, { fill: 'none', stroke: material.rim, 'stroke-width': 1.25, opacity: .75 })
-    + (options.hero ? path(`M ${r + 13} 2.5 L ${w * .42} 2.7`,
-      { fill: 'none', stroke: material.edge, 'stroke-width': 2, class: 'glass-shine' }) : '')
-    + body
-  );
+export function light(m,x,y,w,h,pink=false) {
+  return svg('ellipse',{cx:x,cy:y,rx:w,ry:h,fill:pink?m.prism:m.ice});
+}
+
+export function glassCard(m, box, body, options = {}) {
+  const {x,y,w,h}=box;
+  const r=options.radius??radius.panel;
+  const hero=options.hero && w>700;
+  const frame=(n,attrs)=>{
+    if (!hero) return rect(n,n,w-2*n,h-2*n,r-n,attrs);
+    return path(`M 46 ${n} H 670 C 696 ${n} 693 ${14+n} 718 ${14+n} L ${w-48} ${6+n}
+      Q ${w-n} ${6+n} ${w-n} 52 V ${h-46} Q ${w-n} ${h-n} ${w-46} ${h-n}
+      H 46 Q ${n} ${h-n} ${n} ${h-46} V 46 Q ${n} ${n} 46 ${n}Z`,attrs);
+  };
+  const rim=(n,width,alpha,extra={})=>frame(n,{fill:'none',stroke:m.rim,'stroke-width':width,opacity:alpha,...extra});
+  const pink=(x+y+w)%3===0;
+  return at(x,y,frame(0,{fill:m.fill})+frame(0,{fill:m.light,opacity:.53})
+    +frame(0,{fill:m.reflection,opacity:.74})+frame(1,{fill:m.texture,opacity:.4})
+    +rim(2,9,.48,{filter:m.bloom})+rim(3,5,.26)+rim(1.3,2.6,1)
+    +frame(1,{fill:'none',stroke:c.pearl,'stroke-width':1.05,opacity:.92})
+    +rim(hero?11:5,.95,.76)
+    +light(m,31,7,34,13,pink)+light(m,w-34,h-7,35,12,!pink)
+    +light(m,w*(pink?.68:.36),h-2,52,6,pink)+light(m,w*(hero?.33:pink?.27:.82),2,44,6,!pink)
+    +light(m,4,h*.68,8,42,pink)+light(m,w-4,h*.33,8,35,!pink)
+    +group(light(m,w*.59,2,31,6),{class:'glass-shine'})
+    +body);
 }
 
 export function capsule(material, x, y, w, h, body, variant = 'neutral') {
@@ -60,7 +68,7 @@ export function ribbon(def, material, x, y, width, height, alpha = 1) {
   const arcs = Array.from({ length: 8 }, (_, i) => path(
     `M -8 ${112 + 2 * i} C 76 ${117 + 2 * i} 156 ${155 + 3 * i} 236 ${135 + 3.5 * i} C 291 ${119 + 3 * i} 292 ${83 + 3.7 * i} 350 ${70 + 3.7 * i} C 406 ${59 + 4 * i} 444 ${64 + 3 * i} 512 ${12 + 2.4 * i}`,
     { fill: 'none', stroke: i % 3 === 0 ? material.spectrum : film,
-      'stroke-width': i === 0 ? 1.3 : .58, opacity: .28 + i * .05 })).join('');
+      'stroke-width': i === 0 ? 1.3 : .58, opacity: .44 + i * .06 })).join('');
   return at(x, y, group(path(curl, { fill: film }) + arcs, {
     transform: `scale(${width / 500} ${height / 175})`, opacity: alpha,
   }));
@@ -85,13 +93,13 @@ export function avatar(material, x, y, r, monogram) {
     { fill: 'none', stroke: color, 'stroke-width': width, opacity: alpha, ...attributes });
   const arc = 'M -0.92 0.38 A 1 1 0 0 1 0.53 -0.85';
   return at(x, y,
-    circle(0, 0, r * 1.37, { fill: material.aura })
+    circle(0, 0, r * 1.31, { fill: material.prism })
     + ring(r + 8, c.rim, .6, .5, { 'stroke-dasharray': '1 4' })
     + ring(r, material.spectrum, 5, .55, { filter: material.bloom })
-    + circle(0, 0, r - 6, { fill: c.navy })
+    + circle(0, 0, r - 6, { fill: material.lens })
     + circle(0, 0, r - 6, { fill: material.light })
     + circle(0, 0, r - 10, { fill: material.reflection, opacity: .72 })
-    + ring(r, material.spectrum, 2.6, .94)
+    + ring(r, material.spectrum, 4, 1) + ring(r-9, material.spectrum, 2, 1) + light(material,0,-r+3,46,12,true) + light(material,r-3,0,12,40)
     + ring(r - 4, c.pearl, .8, .28)
     + ring(r - 10, material.rim, .75, .72)
     + ring(r - 17, c.rim, .55, .54)
@@ -110,6 +118,8 @@ export function graduationCrystal(def, material, x, y, size) {
     { x2: '.9', y2: '1' });
   return at(x, y, group(group(
     svg('ellipse', { cx: 49, cy: 82, rx: 46, ry: 13, fill: material.aura })
+    + svg('ellipse',{cx:50,cy:94,rx:43,ry:11,fill:material.lens,stroke:material.rim})
+    + svg('ellipse',{cx:50,cy:88,rx:43,ry:11,fill:material.prism,stroke:material.spectrum})
     + path('M 50 3 94 32 76 69 50 92 23 69 6 32 Z', { fill: glass, stroke: material.spectrum, 'stroke-width': 1.4 })
     + path('M 50 3 72 34 50 92 31 36 Z', { fill: glass, stroke: material.rim })
     + path('M 6 32 31 36 50 3 72 34 94 32 M 23 69 31 36 72 34 76 69 M 31 36 50 61 72 34 M 50 61 V 92',
