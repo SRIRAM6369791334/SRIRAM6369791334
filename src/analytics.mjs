@@ -14,8 +14,13 @@ export function contributionCity(m,box,{days}) {
     const h = Math.round(Math.sqrt(count/peak)*96);
     const roof = path(`M${x} ${(y-h).toFixed(1)}l8 -4 8 4 -8 4z`,{fill:count?c.cyan:c.rim,opacity:count?1:.4});
     if (!count) return roof;
-    return group(path(`M${x} ${(y-h).toFixed(1)}l8 4v${h}l-8 -4z`,{fill:c.sky})
-      + path(`M${x+8} ${(y-h+4).toFixed(1)}l8 -4v${h}l-8 4z`,{fill:h>50?c.lavender:c.violet}) + roof,{class:h>50?'node-light':undefined});
+    const windows = [];
+    for (let floor=7;floor<h-2;floor+=8) {
+      windows.push('M'+(x+2)+' '+(y-floor).toFixed(1)+'l4 2');
+    }
+    return group(path(`M${x} ${(y-h).toFixed(1)}l8 4v${h}l-8 -4z`,{fill:m.rim})
+      + (windows.length ? path(windows.join(''),{stroke:c.pearl,opacity:.65}) : '')
+      + path(`M${x+8} ${(y-h+4).toFixed(1)}l8 -4v${h}l-8 4z`,{fill:h>50?c.violet:c.sky,opacity:.84}) + roof,{class:h>35?'tower':undefined,style:'animation-delay:-'+(i%7)+'s'});
   }).join('');
   const scale = (box.w-36)/930;
   return glassCard(m,box,heading(m,'Contribution city','layers')
@@ -42,7 +47,7 @@ export function contributionSnake(m,box,{days}) {
   const snake = points.length<2?'': path('M'+points.join('L'),{fill:'none',stroke:c.pink,
     'stroke-width':step*.63,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:100,
     'stroke-dasharray':'14 110','stroke-dashoffset':-86,style:'--travel: 0',class:'snake-motion'});
-  return glassCard(m,box,heading(m,'Contribution snake','activity')+cells+snake);
+  return glassCard(m,box,heading(m,'Contribution snake','activity')+cells+group(snake,{filter:m.bloom})+snake);
 }
 
 export function repositoryIndex(m,box,data) {
@@ -79,7 +84,7 @@ export function summary(m,b,data) {
       const x=(i+.5)*b.w/3;
       return icon(symbol,x-12,59,24,c.pearl)
         +text(x,101,['Repos','Contributions','Stars'][i],{size:13,anchor:'middle'})
-        +text(x,137,value,{size:23,weight:700,anchor:'middle'})
+        +text(x,137,value,{size:24,weight:700,anchor:'middle',class:'figure'})
         +(i?path('M'+(x-b.w/6)+' 80v48',{stroke:c.rim}):'');
     }).join(''));
 }
@@ -94,11 +99,11 @@ export function distribution(m,b,data) {
     const arc=circle(54,104,29,{fill:'none',stroke:colors[i],'stroke-width':12,
       pathLength:100,'stroke-dasharray':(share*100)+' 100','stroke-dashoffset':-start});
     start+=share*100;
-    return arc+circle(x,y-4,5,{fill:colors[i]})
+    return group(arc,{class:'node-light',style:'animation-delay:-'+i+'s'})+circle(x,y-4,5,{fill:colors[i]})
       +text(x+10,y,trim(name,10),{size:11})+text(x+104,y,(share*100).toFixed(1)+'%',{size:11,anchor:'end'});
   }).join('');
   return glassCard(m,b,heading(m,'Top languages','layers')
-    +circle(54,104,29,{fill:'none',stroke:c.rim,'stroke-width':12})+icon('code',43,93,22)+chart);
+    +circle(54,104,29,{fill:'none',stroke:c.rim,'stroke-width':12})+icon('code',43,93,22)+group(chart));
 }
 
 export function calendar(m,b,data) {

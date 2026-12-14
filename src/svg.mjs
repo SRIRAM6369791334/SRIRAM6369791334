@@ -55,18 +55,26 @@ export function document(width, height, name, summary, render) {
 }
 
 const animationCss = `
-.ring-light { transform-box: fill-box; transform-origin: center; animation: orbit ${motion.shine} ${motion.easing} 1 both; }
-.glass-shine { animation: shine ${motion.shine} ${motion.easing} 1 both; }
-.float { animation: float ${motion.float} ${motion.easing} 1 both; }
-.node-light { animation: pulse ${motion.float} ${motion.easing} 1 both; }
-.snake-motion { animation: snake ${motion.snake} linear 1 both; }
-@keyframes orbit { from { transform: rotate(-325deg); } to { transform: rotate(36deg); } }
+.ring-light,.orbit { transform-box:fill-box;transform-origin:center;animation:orbit 14s linear infinite }
+.glass-shine { animation:shine 8s ease-in-out infinite alternate }
+.float { animation:float ${motion.float} ${motion.easing} infinite }
+.node-light { animation:pulse 4s ease-in-out infinite }
+.snake-motion { animation:snake 11s linear infinite alternate }
+.drift { animation:drift 10s ease-in-out infinite alternate }
+.tracer { animation:trace 5s linear infinite }
+.tower { transform-box:fill-box;transform-origin:bottom;animation:rise 7s ease-in-out infinite }
+.figure { animation:reveal 6s ease-in-out infinite }
+@keyframes reveal { 0%,100% {fill:#f4f5ff} 50% {fill:#7df7ff} }
+@keyframes rise { 0%,100% {transform:scaleY(1)} 50% {transform:scaleY(.92)} }
+@keyframes trace { to {stroke-dashoffset:-200} }
+@keyframes drift { from {transform:translate(-8px,6px)} to {transform:translate(14px,-9px)} }
+@keyframes orbit { to { transform:rotate(360deg) } }
 @keyframes shine { from { transform: translateX(-85px); opacity: .3; } 52% { opacity: .88; } to { transform: translateX(100px); opacity: .46; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-7px); } }
 @keyframes pulse { 0%, 100% { opacity: .42; } 55% { opacity: .93; } }
 @keyframes snake { from { stroke-dashoffset: var(--travel); } to { stroke-dashoffset: -86; } }
 @media (prefers-reduced-motion: reduce) {
-  .ring-light,.glass-shine,.float,.node-light,.snake-motion { animation: none !important; }
+  * { animation: none !important; }
 }`;
 
 export function gradient(register, id, stops, attributes = {}, tag = 'linearGradient') {

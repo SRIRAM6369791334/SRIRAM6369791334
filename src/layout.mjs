@@ -1,3 +1,4 @@
+import {gallery} from './previews.mjs';
 import {insights,projectRows} from './insights.mjs';
 import {createHash} from 'node:crypto';
 import {document,layout,rect,c,escapeXml} from './svg.mjs';
@@ -41,6 +42,9 @@ export function compose(p,data,compact) {
     ...row(314,[[panel(profile.skills),422,356],[(m,b,d)=>profile.experience(m,b,p,d),602,340]]),
     ...row(170,[[chart(charts.languages),339],[education,685,202]])
   ]);
+  const dashboard=data.repos.some(r=>r.name==='glassmorphism-dashboard');
+  section('work','Portfolio preview and dashboard architecture',[
+    solo(compact?(dashboard?628:307):352,(m,b,d)=>gallery(m,b,d,dashboard))]);
   section('showcase','Training, projects, strengths and achievements',
     row(225,[[panel(profile.training),339],[panel(profile.projects),340],[panel(profile.achievements),331]]));
   section('signature',p.signature.replaceAll('\n',' '),[solo(compact?110:75,(m,b,d)=>profile.signature(d,m,b,p))]);
@@ -63,16 +67,20 @@ export function pages(p,data,assets,compact = compose(p,data,true)) {
   const link = (href,label)=>`<a href="${href}">${escapeXml(label)}</a>`;
   const exploration = data.repos.some(r=>r.name==='mission-control-nai' && r.fork)
     ? [link(url+'/mission-control-nai','AI agent orchestration (fork)')] : [];
-  const links = [link('https://sriram6369791334.github.io/SRIRAM6369791334/','Interactive portfolio'),...exploration,...projects.map(r=>link(url+'/'+r.repo,r.name)),link(url+'?tab=repositories','All repositories')].join(' · ');
+  const featured = projects.filter(r=>r.repo==='glassmorphism-dashboard');
+  const links = [link('https://sriram6369791334.github.io/SRIRAM6369791334/','Open portfolio ↗'),
+    ...featured.map(r=>link(url+'/'+r.repo,'Dashboard source ↗')),
+    link(url+'?tab=repositories','All repositories ↗')].join('　 · 　');
+  const otherLinks = [...exploration,...projects.filter(r=>!featured.includes(r)).map(r=>link(url+'/'+r.repo,r.name))];
   const assetRoot = `https://raw.githubusercontent.com/${p.account}/${p.account}/main/`;
-  const images = Object.entries(assets).map(([id,source])=>{
+  const images = Object.fromEntries(Object.entries(assets).map(([id,source])=>{
 
     const alt = source.match(/<title[^>]*>(.*?)<\/title>/)[1];
-    return `<picture>
+    return [id,`<picture>
   <source media="(max-width: 700px)" srcset="${assetRoot}${assetFile(id+'-compact',compact[id])}">
   <img src="${assetRoot}${assetFile(id,source)}" width="100%" alt="${alt}">
-</picture>`;
-  });
+</picture>`];
+  }));
   const e = p.education;
   const info = [p.name+' · '+p.role,p.intro.join(' '), ...p.skills.map(s=>s.name+' — '+s.items.map(i=>i[0]).join(', ')),
     ...p.experience.map(r=>[r.role,r.organization,r.detail,r.date].filter(Boolean).join(' · ')),
@@ -93,15 +101,18 @@ ${info.map(line=>'<p>'+escapeXml(line)+'</p>').join('\n')}
   ].filter(Boolean).join(' · ');
   const recent = projectRows(data).map(r=>`<li>${link(url+'/'+r.name,r.name)} · ${escapeXml(r.language)} · ★ ${r.stars} · ${r.forks??'—'} forks · Last push ${r.pushed.slice(0,10)}</li>`).join('\n');
   const readme = `<div align="center">
-${images.slice(0,5).join('')}
+${images.identity}${images.profile}
+${images.work}
 <p>${links}</p>
+${images.showcase}${images.signature}${images.activity}${images.city}
 <p>Snapshot · ${date}</p>
 </div>
 
 <details>
-<summary>Explore the contribution city, snake and recent repositories</summary>
+<summary>Contribution snake, streaks and recent repositories</summary>
 <p>${metrics}</p>
-${images.slice(5).join('')}
+<p>${otherLinks.join(' · ')}</p>
+${images.snake}
 <ul>${recent}</ul>
 </details>
 

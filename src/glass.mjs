@@ -1,5 +1,5 @@
 import {existsSync,readFileSync} from 'node:fs';
-const portraitPath = 'assets/avatar.jpg';
+const portraitPath = existsSync('assets/avatar.jpg') ? 'assets/avatar.jpg' : 'assets/visor.jpg';
 const portrait = existsSync(portraitPath) ? readFileSync(portraitPath) : null;
 if (portrait && (portrait.length>180000 || portrait.readUInt16BE(0)!==0xffd8)) {
   throw Error('Use a square JPEG under 180 KB for assets/avatar.jpg');
@@ -46,15 +46,19 @@ export function glassCard(m, box, body, options = {}) {
   };
   const rim=(n,width,alpha,extra={})=>frame(n,{fill:'none',stroke:m.rim,'stroke-width':width,opacity:alpha,...extra});
   const pink=(x+y+w)%3===0;
-  return at(x,y,frame(0,{fill:m.fill})+frame(2,{fill:m.capsule,opacity:.24})+frame(0,{fill:m.light,opacity:.53})
+  const depth=options.hero ? .9 : .54;
+  const edge=options.hero ? 1 : .76;
+  return at(x,y,frame(0,{fill:m.fill})+frame(2,{fill:m.capsule,opacity:.17})+frame(0,{fill:m.light,opacity:.53})
     +frame(0,{fill:m.reflection,opacity:.74})+frame(1,{fill:m.texture,opacity:.4})
-    +rim(2,9,.48,{filter:m.bloom})+rim(3,5,.26)+rim(7,.8,.34)+rim(1.3,2.6,1)
-    +frame(1,{fill:'none',stroke:c.pearl,'stroke-width':1.05,opacity:.92})
+    +rim(2,9,depth*.6,{filter:m.bloom})+rim(4,7,.13)+rim(7,.8,.3)+rim(1.3,2,edge)
+    +frame(3,{fill:'none',stroke:c.navy,'stroke-width':1.5,opacity:.56})
+    +frame(6,{fill:'none',stroke:m.edge,'stroke-width':1.2,opacity:.75})
+    +frame(1,{fill:'none',stroke:c.pearl,'stroke-width':1.05,opacity:.7})
     +rim(hero?11:5,.95,.76)
     +light(m,31,7,34,13,pink)+light(m,w-34,h-7,35,12,!pink)
     +light(m,w*(pink?.68:.36),h-2,52,6,pink)+light(m,w*(hero?.33:pink?.27:.82),2,44,6,!pink)
-    +light(m,4,h*.68,8,42,pink)+light(m,w-4,h*.33,8,35,!pink)
-    +group(light(m,w*.59,2,31,6),{class:'glass-shine'})
+    +light(m,5,h*.68,10,52,pink)+light(m,w-5,h*.33,10,45,!pink)
+    +group(light(m,w*.49,2,31,6),{class:'glass-shine'})
     +body);
 }
 
@@ -81,11 +85,11 @@ export function ribbon(def, material, x, y, width, height, alpha = 1) {
 }
 
 export function particles(material, w, h) {
-  return Array.from({ length: 35 }, (_, index) => {
+  return Array.from({ length: 82 }, (_, index) => {
     const x = 13 + (index * 139.41 + index ** 2 * 1.17) % (w - 26);
     const y = 12 + (index * 63.77) % (h - 24);
     return circle(x.toFixed(1), y.toFixed(1), index % 8 === 0 ? 1.3 : .58,
-      { class:index%4===0?'float':undefined, fill: index % 4 ? c.silver : material.spectrum, opacity: .10 + (index % 7) * .07 });
+      { class:index%4===0?'float':undefined,style:'animation-delay:-'+index%6+'s', fill: index % 4 ? c.silver : material.spectrum, opacity: .10 + (index % 7) * .07 });
   }).join('');
 }
 
@@ -100,7 +104,9 @@ export function avatar(material, x, y, r, monogram) {
   const arc = 'M -0.92 0.38 A 1 1 0 0 1 0.53 -0.85';
   return at(x, y,
     circle(0, 0, r * 1.31, { fill: material.prism })
-    + ring(r + 8, c.rim, .6, .5, { 'stroke-dasharray': '1 4' })
+    + ring(r + 8, c.cyan, 1, .6, { 'stroke-dasharray': '1 5' })
+    + ring(r+5,material.spectrum,2,.95,{class:'orbit','stroke-dasharray':'64 17 9 98'})
+    + ring(r+12,material.spectrum,.7,.68,{class:'orbit','stroke-dasharray':'80 120',style:'animation-direction:reverse'})
     + ring(r, material.spectrum, 5, .55, { filter: material.bloom })
     + circle(0, 0, r - 6, { fill: material.lens })
     + circle(0, 0, r - 6, { fill: material.light })

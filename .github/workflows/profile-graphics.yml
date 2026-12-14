@@ -12,7 +12,7 @@ on:
       - 'config/profile.json'
       - 'config/theme.json'
       - 'src/**'
-      - 'assets/avatar.jpg'
+      - 'assets/*.jpg'
       - 'site/**'
       - 'scripts/**'
       - 'tests/**'

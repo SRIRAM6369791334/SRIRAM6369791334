@@ -12,7 +12,7 @@ with sync_playwright() as driver:
         page.goto(Path("preview/index.html").resolve().as_uri())
         page.locator("summary").first.click()
         page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
-        assert page.locator("img").count()==7
+        assert page.locator("img").count()==8
         assert page.evaluate("document.body.scrollWidth")<=width
         page.screenshot(path=output/f"{width}.png",full_page=True)
     failures = []
@@ -40,6 +40,9 @@ with sync_playwright() as driver:
         assert page.evaluate("document.getAnimations().length")==0
     page.emulate_media(reduced_motion="no-preference")
     page.goto(next(Path("assets/generated").glob("snake-????????????.svg")).resolve().as_uri())
-    assert page.evaluate("document.getAnimations().length")>0
+    assert page.evaluate("document.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity)")
+    for section in ['identity','profile','activity','city']:
+        page.goto(next(Path('assets/generated').glob(section+'-????????????.svg')).resolve().as_uri())
+        assert page.evaluate("document.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity)"), section
     browser.close()
     assert not failures, failures
