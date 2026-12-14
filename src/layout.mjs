@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {document,layout,rect,c,escapeXml} from './svg.mjs';
 import {glassMaterial} from './glass.mjs';
 import * as profile from './profile.mjs';
@@ -57,7 +58,7 @@ export function compose(p,data,compact) {
   return assets;
 }
 
-export function pages(p,data,assets) {
+export function pages(p,data,assets,compact = compose(p,data,true)) {
   const url = 'https://github.com/'+p.account;
   const projects = profile.usableProjects(p,data);
   const link = (href,label)=>`<a href="${href}">${escapeXml(label)}</a>`;
@@ -65,10 +66,11 @@ export function pages(p,data,assets) {
     ? [link(url+'/mission-control-nai','AI agent orchestration (fork)')] : [];
   const links = [...exploration,...projects.map(r=>link(url+'/'+r.repo,r.name)),link(url+'?tab=repositories','All repositories')].join(' · ');
   const images = Object.entries(assets).map(([id,source])=>{
+    const version = createHash('sha256').update(source).update(compact[id]).digest('hex').slice(0,12);
     const alt = source.match(/<title[^>]*>(.*?)<\/title>/)[1];
     return `<picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/${id}-compact.svg">
-  <img src="./assets/generated/${id}.svg" width="100%" alt="${alt}">
+  <source media="(max-width: 700px)" srcset="./assets/generated/${id}-compact.svg?v=${version}">
+  <img src="./assets/generated/${id}.svg?v=${version}" width="100%" alt="${alt}">
 </picture>`;
   }).join('\n');
   const e = p.education;

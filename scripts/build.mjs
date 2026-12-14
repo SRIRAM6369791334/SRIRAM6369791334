@@ -10,7 +10,7 @@ const live = process.argv.includes('--refresh');
 const data = live ? await refresh(p.account) : validate(JSON.parse(readFileSync('config/public.json')),p.account);
 const wide = compose(p,data,false);
 const compact = compose(p,data,true);
-const {readme,preview} = pages(p,data,wide);
+const {readme,preview} = pages(p,data,wide,compact);
 const files = new Map();
 for (const id of Object.keys(wide)) {
   for (const [suffix,svg] of [['',wide[id]],['-compact',compact[id]]]) {

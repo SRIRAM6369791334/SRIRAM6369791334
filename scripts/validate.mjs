@@ -18,6 +18,6 @@ for (const [index,assets] of layouts.entries()) {
     assert(svg===expected,'Stale '+file);
   }
 }
-const {readme,preview} = pages(profile,data,layouts[0]);
+const {readme,preview} = pages(profile,data,...layouts);
 assert(md===readme && preview===read('preview/index.html'));
 console.log('Both layouts match the validated data, README and preview.');

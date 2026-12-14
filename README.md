@@ -1,31 +1,31 @@
 <div align="center">
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/identity-compact.svg">
-  <img src="./assets/generated/identity.svg" width="100%" alt="SRIRAM P. · Full-stack developer">
+  <source media="(max-width: 700px)" srcset="./assets/generated/identity-compact.svg?v=a61fa3ed0391">
+  <img src="./assets/generated/identity.svg?v=a61fa3ed0391" width="100%" alt="SRIRAM P. · Full-stack developer">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/profile-compact.svg">
-  <img src="./assets/generated/profile.svg" width="100%" alt="Skills, work experience, programming languages and education">
+  <source media="(max-width: 700px)" srcset="./assets/generated/profile-compact.svg?v=0f11b6c70d2f">
+  <img src="./assets/generated/profile.svg?v=0f11b6c70d2f" width="100%" alt="Skills, work experience, programming languages and education">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/showcase-compact.svg">
-  <img src="./assets/generated/showcase.svg" width="100%" alt="Training, selected projects, strengths and milestones">
+  <source media="(max-width: 700px)" srcset="./assets/generated/showcase-compact.svg?v=c6194da7b4b9">
+  <img src="./assets/generated/showcase.svg?v=c6194da7b4b9" width="100%" alt="Training, selected projects, strengths and milestones">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/signature-compact.svg">
-  <img src="./assets/generated/signature.svg" width="100%" alt="Design. Engineer. Automate. Keep learning.">
+  <source media="(max-width: 700px)" srcset="./assets/generated/signature-compact.svg?v=2ed2a54a7c80">
+  <img src="./assets/generated/signature.svg?v=2ed2a54a7c80" width="100%" alt="Design. Engineer. Automate. Keep learning.">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/activity-compact.svg">
-  <img src="./assets/generated/activity.svg" width="100%" alt="GitHub activity and latest public repositories">
+  <source media="(max-width: 700px)" srcset="./assets/generated/activity-compact.svg?v=fe4d3a65cac4">
+  <img src="./assets/generated/activity.svg?v=fe4d3a65cac4" width="100%" alt="GitHub activity and latest public repositories">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/city-compact.svg">
-  <img src="./assets/generated/city.svg" width="100%" alt="Isometric contribution city">
+  <source media="(max-width: 700px)" srcset="./assets/generated/city-compact.svg?v=d8ac3364befc">
+  <img src="./assets/generated/city.svg?v=d8ac3364befc" width="100%" alt="Isometric contribution city">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="./assets/generated/snake-compact.svg">
-  <img src="./assets/generated/snake.svg" width="100%" alt="Animated contribution calendar">
+  <source media="(max-width: 700px)" srcset="./assets/generated/snake-compact.svg?v=357f620cf2ef">
+  <img src="./assets/generated/snake.svg?v=357f620cf2ef" width="100%" alt="Animated contribution calendar">
 </picture>
 <p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/glassmorphism-dashboard">Glassmorphism Dashboard</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a> · <a href="https://github.com/SRIRAM6369791334?tab=repositories">All repositories</a></p>
 </div>
