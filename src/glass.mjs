@@ -1,3 +1,9 @@
+import {existsSync,readFileSync} from 'node:fs';
+const portraitPath = 'assets/avatar.jpg';
+const portrait = existsSync(portraitPath) ? readFileSync(portraitPath) : null;
+if (portrait && (portrait.length>180000 || portrait.readUInt16BE(0)!==0xffd8)) {
+  throw Error('Use a square JPEG under 180 KB for assets/avatar.jpg');
+}
 import { svg, rect, circle, path, group, at, gradient, c, theme, radius, opacity, stroke } from './svg.mjs';
 
 export function glassMaterial(def) {
@@ -40,9 +46,9 @@ export function glassCard(m, box, body, options = {}) {
   };
   const rim=(n,width,alpha,extra={})=>frame(n,{fill:'none',stroke:m.rim,'stroke-width':width,opacity:alpha,...extra});
   const pink=(x+y+w)%3===0;
-  return at(x,y,frame(0,{fill:m.fill})+frame(0,{fill:m.light,opacity:.53})
+  return at(x,y,frame(0,{fill:m.fill})+frame(2,{fill:m.capsule,opacity:.24})+frame(0,{fill:m.light,opacity:.53})
     +frame(0,{fill:m.reflection,opacity:.74})+frame(1,{fill:m.texture,opacity:.4})
-    +rim(2,9,.48,{filter:m.bloom})+rim(3,5,.26)+rim(1.3,2.6,1)
+    +rim(2,9,.48,{filter:m.bloom})+rim(3,5,.26)+rim(7,.8,.34)+rim(1.3,2.6,1)
     +frame(1,{fill:'none',stroke:c.pearl,'stroke-width':1.05,opacity:.92})
     +rim(hero?11:5,.95,.76)
     +light(m,31,7,34,13,pink)+light(m,w-34,h-7,35,12,!pink)
@@ -79,7 +85,7 @@ export function particles(material, w, h) {
     const x = 13 + (index * 139.41 + index ** 2 * 1.17) % (w - 26);
     const y = 12 + (index * 63.77) % (h - 24);
     return circle(x.toFixed(1), y.toFixed(1), index % 8 === 0 ? 1.3 : .58,
-      { fill: index % 4 ? c.silver : material.spectrum, opacity: .10 + (index % 7) * .07 });
+      { class:index%4===0?'float':undefined, fill: index % 4 ? c.silver : material.spectrum, opacity: .10 + (index % 7) * .07 });
   }).join('');
 }
 
@@ -108,8 +114,11 @@ export function avatar(material, x, y, r, monogram) {
     { class: 'ring-light' })
     + flare(r * .76, -r * .64, 9, material)
     + flare(-r * .78, r * .60, 5, material)
-    + svg('text', { x: -1, y: r * .27, fill: material.spectrum, 'text-anchor': 'middle',
-      'font-family': theme.fonts.body, 'font-size': r * .95, 'font-weight': 750, 'letter-spacing': -4 }, monogram)
+    + (portrait ? svg('clipPath',{id:'photo-mask'},circle(0,0,r-11))
+      +svg('image',{x:11-r,y:11-r,width:2*r-22,height:2*r-22,'clip-path':'url(#photo-mask)',
+        preserveAspectRatio:'xMidYMid slice',href:'data:image/jpeg;base64,'+portrait.toString('base64')})
+    : svg('text', { x: -1, y: r * .27, fill: material.spectrum, 'text-anchor': 'middle',
+      'font-family': theme.fonts.body, 'font-size': r * .95, 'font-weight': 750, 'letter-spacing': -4 }, monogram))
   );
 }
 

@@ -1,8 +1,10 @@
 name: Refresh profile graphics
 on:
   workflow_dispatch:
+  watch:
+    types: [started]
   schedule:
-    - cron: '37 2 * * *'
+    - cron: '7,37 * * *'
   push:
     branches: [main]
     paths:
@@ -10,6 +12,8 @@ on:
       - 'config/profile.json'
       - 'config/theme.json'
       - 'src/**'
+      - 'assets/avatar.jpg'
+      - 'site/**'
       - 'scripts/**'
       - 'tests/**'
       - 'package*.json'
@@ -40,3 +44,20 @@ jobs:
       - run: npm run validate
       - name: Publish verified profile
         run: bash scripts/publish.sh
+
+      - run: npm run site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: dist
+  portfolio:
+    needs: graphics
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

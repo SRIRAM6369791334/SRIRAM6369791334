@@ -14,8 +14,8 @@ export function contributionCity(m,box,{days}) {
     const h = Math.round(Math.sqrt(count/peak)*96);
     const roof = path(`M${x} ${(y-h).toFixed(1)}l8 -4 8 4 -8 4z`,{fill:count?c.cyan:c.rim,opacity:count?1:.4});
     if (!count) return roof;
-    return path(`M${x} ${(y-h).toFixed(1)}l8 4v${h}l-8 -4z`,{fill:c.sky})
-      + path(`M${x+8} ${(y-h+4).toFixed(1)}l8 -4v${h}l-8 4z`,{fill:h>50?c.lavender:c.violet}) + roof;
+    return group(path(`M${x} ${(y-h).toFixed(1)}l8 4v${h}l-8 -4z`,{fill:c.sky})
+      + path(`M${x+8} ${(y-h+4).toFixed(1)}l8 -4v${h}l-8 4z`,{fill:h>50?c.lavender:c.violet}) + roof,{class:h>50?'node-light':undefined});
   }).join('');
   const scale = (box.w-36)/930;
   return glassCard(m,box,heading(m,'Contribution city','layers')

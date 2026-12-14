@@ -1,3 +1,4 @@
+import {insights,projectRows} from './insights.mjs';
 import {createHash} from 'node:crypto';
 import {document,layout,rect,c,escapeXml} from './svg.mjs';
 import {glassMaterial} from './glass.mjs';
@@ -62,7 +63,7 @@ export function pages(p,data,assets,compact = compose(p,data,true)) {
   const link = (href,label)=>`<a href="${href}">${escapeXml(label)}</a>`;
   const exploration = data.repos.some(r=>r.name==='mission-control-nai' && r.fork)
     ? [link(url+'/mission-control-nai','AI agent orchestration (fork)')] : [];
-  const links = [...exploration,...projects.map(r=>link(url+'/'+r.repo,r.name)),link(url+'?tab=repositories','All repositories')].join(' · ');
+  const links = [link('https://sriram6369791334.github.io/SRIRAM6369791334/','Interactive portfolio'),...exploration,...projects.map(r=>link(url+'/'+r.repo,r.name)),link(url+'?tab=repositories','All repositories')].join(' · ');
   const assetRoot = `https://raw.githubusercontent.com/${p.account}/${p.account}/main/`;
   const images = Object.entries(assets).map(([id,source])=>{
 
@@ -82,14 +83,26 @@ export function pages(p,data,assets,compact = compose(p,data,true)) {
 <summary>Read the profile as text</summary>
 ${info.map(line=>'<p>'+escapeXml(line)+'</p>').join('\n')}
 </details>`;
+  const {current,longest,total} = insights(data);
+  const date = data.updated ? new Date(data.updated).toISOString().slice(0,16).replace('T',' ')+' UTC' : data.days.at(-1).date;
+  const metrics = [
+    data.followers != null && data.followers+' followers',
+    data.commits != null && data.commits+' commit contributions',
+    'Current streak '+current+' days', 'Longest streak '+longest+' days',
+    data.previous != null && total+' contributions vs '+data.previous+' in the prior 365 days'
+  ].filter(Boolean).join(' · ');
+  const recent = projectRows(data).map(r=>`<li>${link(url+'/'+r.name,r.name)} · ${escapeXml(r.language)} · ★ ${r.stars} · ${r.forks??'—'} forks · Last push ${r.pushed.slice(0,10)}</li>`).join('\n');
   const readme = `<div align="center">
 ${images.slice(0,5).join('')}
 <p>${links}</p>
+<p>Snapshot · ${date}</p>
 </div>
 
 <details>
 <summary>Explore the contribution city, snake and recent repositories</summary>
+<p>${metrics}</p>
 ${images.slice(5).join('')}
+<ul>${recent}</ul>
 </details>
 
 ${details}

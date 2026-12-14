@@ -60,8 +60,8 @@ const animationCss = `
 .float { animation: float ${motion.float} ${motion.easing} 1 both; }
 .node-light { animation: pulse ${motion.float} ${motion.easing} 1 both; }
 .snake-motion { animation: snake ${motion.snake} linear 1 both; }
-@keyframes orbit { from { transform: rotate(-28deg); } to { transform: rotate(36deg); } }
-@keyframes shine { from { transform: translateX(-22px); opacity: .3; } 52% { opacity: .88; } to { transform: translateX(42px); opacity: .46; } }
+@keyframes orbit { from { transform: rotate(-325deg); } to { transform: rotate(36deg); } }
+@keyframes shine { from { transform: translateX(-85px); opacity: .3; } 52% { opacity: .88; } to { transform: translateX(100px); opacity: .46; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-7px); } }
 @keyframes pulse { 0%, 100% { opacity: .42; } 55% { opacity: .93; } }
 @keyframes snake { from { stroke-dashoffset: var(--travel); } to { stroke-dashoffset: -86; } }
