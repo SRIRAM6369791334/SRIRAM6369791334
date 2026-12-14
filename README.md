@@ -1,89 +1,35 @@
 <div align="center">
 
-<img src="./assets/studio-hero.svg" width="100%" alt="Sriram P Digital Universe"/>
+<img src="./assets/studio-hero.svg" width="100%" alt="Sriram P — engineering studio"/>
 
-[![Introduction](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=650&lines=Full+Stack+Developer;Building+Web+Applications;Exploring+AI+Agents+%26+Automation)](https://github.com/SRIRAM6369791334)
-
-[![Repositories](https://img.shields.io/badge/EXPLORE-REPOSITORIES-0891b2?style=for-the-badge&logo=github)](https://github.com/SRIRAM6369791334?tab=repositories)
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-SOURCE-7c3aed?style=for-the-badge&logo=github)](https://github.com/SRIRAM6369791334/portfolio)
+[![Portfolio source](https://img.shields.io/badge/PORTFOLIO-6366f1?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334/portfolio)
+[![Explore projects](https://img.shields.io/badge/EXPLORE_PROJECTS-0891b2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334?tab=repositories)
 
 </div>
 
-## 01 / About me
+## About
 
-I build full-stack applications and explore AI-powered automation, agent orchestration and immersive web experiences. My focus is reliable software with thoughtful interfaces.
+Full-stack developer building reliable applications, thoughtful interfaces and intelligent workflows. Exploring AI agent orchestration and creative web engineering.
 
-**Currently exploring:** intelligent workflows, application architecture and creative frontend engineering.
+## Engineering toolkit
 
-## 02 / Technology universe
-
-<img src="./assets/technology-orbit.svg" width="100%" alt="Animated technology constellation"/>
+<img src="./assets/capabilities.svg" width="100%" alt="Frontend, backend, data and automation capabilities"/>
 
 <div align="center">
 
-**FRONTEND**
-
-![Frontend](https://skillicons.dev/icons?i=html,css,js,react,tailwind&theme=dark)
-
-**BACKEND & DATA**
-
-![Backend](https://skillicons.dev/icons?i=php,laravel,nodejs,python,mysql&theme=dark)
-
-**DEVELOPER TOOLKIT**
-
-![Tools](https://skillicons.dev/icons?i=git,github,vscode&theme=dark)
+![Skills](https://skillicons.dev/icons?i=react,js,tailwind,php,laravel,nodejs,mysql,python,git,github&theme=dark&perline=10)
 
 </div>
 
-<details>
-<summary><b>Explore developer skill tree</b></summary>
+## Selected work
 
-- Frontend — responsive UI, React, JavaScript
-- Backend — PHP, Laravel, Node.js
-- Data — MySQL, data modeling
-- Engineering — Git, debugging, testing
-- Exploration — AI agents and automation
+[**Digital portfolio**](https://github.com/SRIRAM6369791334/portfolio) — Personal web showcase
 
-</details>
+[**Explore public projects**](https://github.com/SRIRAM6369791334?tab=repositories) — Application development and experiments
 
-## 03 / Mission control
+<img src="./assets/generated/missions.svg" width="100%" alt="Automatically updated public repository index"/>
 
-| Mission | Focus | Explore |
-| :--- | :--- | :--- |
-| Digital Portfolio | Personal showcase | [Repository](https://github.com/SRIRAM6369791334/portfolio) |
-| AI systems | Agent orchestration and automation | Research & learning |
-| Full Stack Lab | Application development | [Public repositories](https://github.com/SRIRAM6369791334?tab=repositories) |
-
-## 04 / Developer telemetry
-
-<div align="center">
-
-<img width="48%" src="https://github-readme-stats.vercel.app/api?username=SRIRAM6369791334&amp;show_icons=true&amp;theme=tokyonight&amp;hide_border=true" alt="GitHub statistics"/>
-<img width="48%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SRIRAM6369791334&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" alt="Public repository languages"/>
-
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=SRIRAM6369791334&amp;theme=tokyo-night&amp;hide_border=true" alt="GitHub activity graph"/>
-
-[Native contribution activity](https://github.com/SRIRAM6369791334#js-contribution-activity)
-
-</div>
-
-## 05 / Engineering lab
-
-<img src="./assets/workspace.svg" width="100%" alt="Animated conceptual developer workspace"/>
-
-<details>
-<summary><b>Open mission log</b></summary>
-
-Exploring full-stack engineering, AI-powered workflows and interactive web design. The workspace is an illustration, not live agent activity.
-
-</details>
-
-## 06 / Contribution atlas
-
-[![Graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
-
-<details>
-<summary><b>Open contribution visualizations</b> — daily refresh</summary>
+## Contribution atlas
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/city-dark.svg">
@@ -95,32 +41,31 @@ Exploring full-stack engineering, AI-powered workflows and interactive web desig
   <img alt="Animated contribution snake" src="./assets/generated/snake-light.svg" width="100%">
 </picture>
 
-</details>
+<div align="center">
 
-## 07 / Public mission index
+[![Daily graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
+
+[Explore native contribution activity](https://github.com/SRIRAM6369791334#js-contribution-activity)
+
+</div>
+
+## Engineering lab
+
+<img src="./assets/workspace.svg" width="100%" alt="Concept illustration of build, test and automation workflows"/>
 
 <details>
-<summary><b>Open automatically refreshed repository index</b></summary>
+<summary>Explore the technology constellation</summary>
 
-<img src="./assets/generated/missions.svg" width="100%" alt="Recently updated public repositories"/>
-
-[Explore all public repositories](https://github.com/SRIRAM6369791334?tab=repositories)
+<img src="./assets/technology-orbit.svg" width="100%" alt="Animated technology constellation"/>
 
 </details>
 
-## 08 / Developer milestones
+## Developer journey
 
-| Milestone | Status |
-| :--- | :--- |
-| Computer science engineering | Completed |
-| Full stack development | Professional focus |
-| AI agent orchestration | Exploring |
-| Interactive portfolio engineering | Building |
-
----
+<img src="./assets/journey.svg" width="100%" alt="Education, professional development, AI exploration and creative web journey"/>
 
 <div align="center">
 
-**BUILD · LEARN · AUTOMATE · REPEAT**
+**DESIGN · ENGINEER · AUTOMATE**
 
 </div>
