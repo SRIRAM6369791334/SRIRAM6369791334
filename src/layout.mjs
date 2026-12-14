@@ -51,6 +51,11 @@ export function compose(p,data,compact) {
   return assets;
 }
 
+export function assetFile(id,source) {
+  const hash=createHash('sha256').update(source).digest('hex').slice(0,12);
+  return 'assets/generated/'+id+'-'+hash+'.svg';
+}
+
 export function pages(p,data,assets,compact = compose(p,data,true)) {
   const url = 'https://github.com/'+p.account;
   const projects = profile.usableProjects(p,data);
@@ -58,13 +63,13 @@ export function pages(p,data,assets,compact = compose(p,data,true)) {
   const exploration = data.repos.some(r=>r.name==='mission-control-nai' && r.fork)
     ? [link(url+'/mission-control-nai','AI agent orchestration (fork)')] : [];
   const links = [...exploration,...projects.map(r=>link(url+'/'+r.repo,r.name)),link(url+'?tab=repositories','All repositories')].join(' · ');
-  const assetRoot = `https://raw.githubusercontent.com/${p.account}/${p.account}/main/assets/`;
+  const assetRoot = `https://raw.githubusercontent.com/${p.account}/${p.account}/main/`;
   const images = Object.entries(assets).map(([id,source])=>{
-    const version = createHash('sha256').update(source).update(compact[id]).digest('hex').slice(0,12);
+
     const alt = source.match(/<title[^>]*>(.*?)<\/title>/)[1];
     return `<picture>
-  <source media="(max-width: 700px)" srcset="${assetRoot}generated/${id}-compact.svg?v=${version}">
-  <img src="${assetRoot}generated/${id}.svg?v=${version}" width="100%" alt="${alt}">
+  <source media="(max-width: 700px)" srcset="${assetRoot}${assetFile(id+'-compact',compact[id])}">
+  <img src="${assetRoot}${assetFile(id,source)}" width="100%" alt="${alt}">
 </picture>`;
   });
   const e = p.education;
@@ -93,6 +98,6 @@ ${details}
 <title>${escapeXml(p.name)} — GitHub profile</title><style>
 body{margin:0 auto;max-width:1024px;background:${c.black};color:${c.pearl};font:16px/1.6 system-ui}
 picture,img{display:block;width:100%;height:auto}a{color:${c.cyan}}p,summary{padding:0 16px}summary{cursor:pointer}
-</style><body>${readme.replaceAll(assetRoot,'../assets/')}</body></html>`;
+</style><body>${readme.replaceAll(assetRoot,'../')}</body></html>`;
   return {readme,preview};
 }

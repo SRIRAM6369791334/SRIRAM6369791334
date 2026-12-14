@@ -1,19 +1,19 @@
 <div align="center">
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact.svg?v=d2f1f20a5b95">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity.svg?v=d2f1f20a5b95" width="100%" alt="SRIRAM P. · Full-stack developer  |  AI explorer">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact-f9a79866f2b7.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-672ea7750649.svg" width="100%" alt="SRIRAM P. · Full-stack developer  |  AI explorer">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-compact.svg?v=43a2b898a447">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile.svg?v=43a2b898a447" width="100%" alt="Skills, experience, programming languages and education">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-compact-eeee8160680c.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-35db73c1ccce.svg" width="100%" alt="Skills, experience, programming languages and education">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/showcase-compact.svg?v=7d562de83dd6">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/showcase.svg?v=7d562de83dd6" width="100%" alt="Training, projects, strengths and achievements">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/showcase-compact-cdd92aa4f08b.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/showcase-023d9b57886b.svg" width="100%" alt="Training, projects, strengths and achievements">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-compact.svg?v=98516e1c6bd8">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature.svg?v=98516e1c6bd8" width="100%" alt="Design with purpose. Engineer with precision. Automate with intelligence.">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-compact-f07d29621ae4.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-ca92d8b7b7ba.svg" width="100%" alt="Design with purpose. Engineer with precision. Automate with intelligence.">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact.svg?v=a63c899c6955">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity.svg?v=a63c899c6955" width="100%" alt="GitHub statistics, languages and contributions">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact-5db1e33879d4.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-c49025cbbb77.svg" width="100%" alt="GitHub statistics, languages and contributions">
 </picture>
 <p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/glassmorphism-dashboard">Glassmorphism Dashboard</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a> · <a href="https://github.com/SRIRAM6369791334?tab=repositories">All repositories</a></p>
 </div>
@@ -21,11 +21,11 @@
 <details>
 <summary>Explore the contribution city, snake and recent repositories</summary>
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact.svg?v=1a0a8adcbe3d">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city.svg?v=1a0a8adcbe3d" width="100%" alt="Isometric contribution city">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact-52e10c8bc83a.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-ed50df097f5d.svg" width="100%" alt="Isometric contribution city">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact.svg?v=894952f32243">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake.svg?v=894952f32243" width="100%" alt="Animated contribution calendar and recent repositories">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact-e4c2e0b44a57.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-bb8ee6ce40fb.svg" width="100%" alt="Animated contribution calendar and recent repositories">
 </picture>
 </details>
 

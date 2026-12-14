@@ -39,7 +39,7 @@ with sync_playwright() as driver:
             failures.append((asset.name, issues))
         assert page.evaluate("document.getAnimations().length")==0
     page.emulate_media(reduced_motion="no-preference")
-    page.goto(Path("assets/generated/snake.svg").resolve().as_uri())
+    page.goto(next(Path("assets/generated").glob("snake-????????????.svg")).resolve().as_uri())
     assert page.evaluate("document.getAnimations().length")>0
     browser.close()
     assert not failures, failures
