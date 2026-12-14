@@ -34,15 +34,16 @@ async function request(url, options = {}) {
     if (response.ok) return response;
     if (![403,429,500,502,503,504].includes(response.status)) throw Error('GitHub HTTP ' + response.status);
     const wait = Number(response.headers.get('retry-after')) || 2 ** attempt;
-    if (wait > 30 || attempt === 2) throw Error('GitHub unavailable or rate limited. Keeping the last snapshot.');
+    if (wait > 30 || attempt === 2) throw Error(`GitHub HTTP ${response.status}, remaining quota ${response.headers.get('x-ratelimit-remaining')}. Keeping the last snapshot.`);
     await delay(wait * 1000);
   }
 }
 
 export async function refresh(account) {
+  const headers = process.env.GH_TOKEN ? {Authorization: 'Bearer ' + process.env.GH_TOKEN} : {};
   const repos = [];
   for (let page = 1; ; page++) {
-    const response = await request(`https://api.github.com/users/${account}/repos?type=owner&per_page=100&page=${page}`);
+    const response = await request(`https://api.github.com/users/${account}/repos?type=owner&per_page=100&page=${page}`, {headers});
     const rows = await response.json();
     assert(Array.isArray(rows));
     for (const row of rows) {
@@ -56,7 +57,7 @@ export async function refresh(account) {
   if (process.env.GH_TOKEN) {
     const query = 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date count:contributionCount}}}}}}';
     const result = await (await request('https://api.github.com/graphql', {
-      method:'POST', headers:{Authorization:'Bearer ' + process.env.GH_TOKEN,'Content-Type':'application/json'},
+      method:'POST', headers:{...headers,'Content-Type':'application/json'},
       body:JSON.stringify({query,variables:{login:account}})
     })).json();
     assert(!result.errors);
