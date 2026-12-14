@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/command-center.svg" width="100%" alt="Sriram P Digital Universe"/>
+<img src="./assets/studio-hero.svg" width="100%" alt="Sriram P Digital Universe"/>
 
 [![Introduction](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=650&lines=Full+Stack+Developer;Building+Web+Applications;Exploring+AI+Agents+%26+Automation)](https://github.com/SRIRAM6369791334)
 
@@ -9,15 +9,11 @@
 
 </div>
 
-## 01 / Developer identity
+## 01 / About me
 
-```yaml
-name: Sriram P
-role: Junior Web Developer
-focus: Full Stack Application Development
-exploring: AI agents, automation, immersive web experiences
-mission: Build useful, reliable and beautiful software
-```
+I build full-stack applications and explore AI-powered automation, agent orchestration and immersive web experiences. My focus is reliable software with thoughtful interfaces.
+
+**Currently exploring:** intelligent workflows, application architecture and creative frontend engineering.
 
 ## 02 / Technology universe
 
@@ -71,7 +67,7 @@ mission: Build useful, reliable and beautiful software
 
 </div>
 
-## 05 / Virtual workspace
+## 05 / Engineering lab
 
 <img src="./assets/workspace.svg" width="100%" alt="Animated conceptual developer workspace"/>
 
@@ -82,12 +78,12 @@ Exploring full-stack engineering, AI-powered workflows and interactive web desig
 
 </details>
 
-## 06 / Contribution metaverse
+## 06 / Contribution atlas
 
 [![Graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
 
 <details>
-<summary><b>Explore the contribution city and snake</b> (generated daily by GitHub Actions)</summary>
+<summary><b>Open contribution visualizations</b> — daily refresh</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/city-dark.svg">
