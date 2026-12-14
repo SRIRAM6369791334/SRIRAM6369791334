@@ -21,6 +21,8 @@ mission: Build useful, reliable and beautiful software
 
 ## 02 / Technology universe
 
+<img src="./assets/technology-orbit.svg" width="100%" alt="Animated technology constellation"/>
+
 <div align="center">
 
 **FRONTEND**
@@ -79,6 +81,45 @@ mission: Build useful, reliable and beautiful software
 Exploring full-stack engineering, AI-powered workflows and interactive web design. The workspace is an illustration, not live agent activity.
 
 </details>
+
+## 06 / Contribution metaverse
+
+[![Graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
+
+<details>
+<summary><b>Explore the contribution city and snake</b> (generated daily by GitHub Actions)</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/city-dark.svg">
+  <img alt="Isometric contribution city" src="./assets/generated/city-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/snake-dark.svg">
+  <img alt="Animated contribution snake" src="./assets/generated/snake-light.svg" width="100%">
+</picture>
+
+</details>
+
+## 07 / Public mission index
+
+<details>
+<summary><b>Open automatically refreshed repository index</b></summary>
+
+<img src="./assets/generated/missions.svg" width="100%" alt="Recently updated public repositories"/>
+
+[Explore all public repositories](https://github.com/SRIRAM6369791334?tab=repositories)
+
+</details>
+
+## 08 / Developer milestones
+
+| Milestone | Status |
+| :--- | :--- |
+| Computer science engineering | Completed |
+| Full stack development | Professional focus |
+| AI agent orchestration | Exploring |
+| Interactive portfolio engineering | Building |
 
 ---
 
