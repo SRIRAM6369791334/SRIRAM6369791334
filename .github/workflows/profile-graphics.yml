@@ -4,8 +4,15 @@ on:
   schedule:
     - cron: '37 2 * * *'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/profile-graphics.yml'
+      - 'config/profile.json'
+      - 'config/theme.json'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
 permissions:
   contents: write
 concurrency:
@@ -13,40 +20,24 @@ concurrency:
   cancel-in-progress: false
 jobs:
   graphics:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
           ref: main
           fetch-depth: 0
-      - uses: Platane/snk/svg-only@v3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/generated/snake-light.svg
-            assets/generated/snake-dark.svg?palette=github-dark
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run generate:analytics
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Generate contribution city
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/city.py
-      - name: Save generated graphics
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/generated
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m 'Refresh public profile graphics'
-          for attempt in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep 2
-          done
-          exit 1
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run validate
+      - name: Publish verified profile
+        run: bash scripts/publish.sh
+

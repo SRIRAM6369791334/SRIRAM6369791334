@@ -1,36 +1,56 @@
 <div align="center">
-
-<img src="./components/glass/hero.svg" width="100%" alt="Sriram P — full stack developer, web engineering, data systems and AI exploration"/>
-
-<img src="./components/glass/experience-skills.svg" width="100%" alt="Technology skills, professional experience, internships and education"/>
-
-<img src="./components/glass/projects-strengths.svg" width="100%" alt="Projects, strengths and developer milestones"/>
-
-<img src="./components/glass/footer.svg" width="100%" alt="Design, engineer, automate, keep learning"/>
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-8b83c9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334/portfolio)
-[![Projects](https://img.shields.io/badge/EXPLORE_PROJECTS-457e9e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334?tab=repositories)
-
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/identity-compact.svg">
+  <img src="./assets/generated/identity.svg" width="100%" alt="SRIRAM P. · Full-stack developer">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/profile-compact.svg">
+  <img src="./assets/generated/profile.svg" width="100%" alt="Skills, work experience, programming languages and education">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/showcase-compact.svg">
+  <img src="./assets/generated/showcase.svg" width="100%" alt="Training, selected projects, strengths and milestones">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/signature-compact.svg">
+  <img src="./assets/generated/signature.svg" width="100%" alt="Design. Engineer. Automate. Keep learning.">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/activity-compact.svg">
+  <img src="./assets/generated/activity.svg" width="100%" alt="GitHub activity and latest public repositories">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/city-compact.svg">
+  <img src="./assets/generated/city.svg" width="100%" alt="Isometric contribution city">
+</picture>
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/generated/snake-compact.svg">
+  <img src="./assets/generated/snake.svg" width="100%" alt="Animated contribution calendar">
+</picture>
+<p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/glassmorphism-dashboard">Glassmorphism Dashboard</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a> · <a href="https://github.com/SRIRAM6369791334?tab=repositories">All repositories</a></p>
 </div>
 
-## Contribution atlas
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/city-dark.svg">
-  <img alt="Isometric contribution city" src="./assets/generated/city-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/snake-dark.svg">
-  <img alt="Animated contribution snake" src="./assets/generated/snake-light.svg" width="100%">
-</picture>
-
 <details>
-<summary>Explore automatically updated public repositories</summary>
-
-<img src="./assets/generated/missions.svg" width="100%" alt="Public repository index"/>
-
+<summary>Read the profile as text</summary>
+<p>SRIRAM P. · Full-stack developer</p>
+<p>I build web applications, data systems and automation workflows.</p>
+<p>Frontend — HTML, CSS, JavaScript, React, Tailwind CSS</p>
+<p>Backend — PHP, Laravel, Node.js, Python</p>
+<p>Database — MySQL</p>
+<p>Developer tools — Git, GitHub, VS Code</p>
+<p>Junior Web Developer · Sai Techno Solutions · Full-stack application development</p>
+<p>Full-stack Development Intern · KICE INFOSYSTEMS · Web application development</p>
+<p>Python Internship · Bus ticket booking website</p>
+<p>B.E. Computer Science &amp; Engineering · SNS College of Technology · 2021–2025 · CGPA 7.57 · HSC 87.1% · SSLC 86.2%</p>
+<p>Full-stack development internship</p>
+<p>Python internship</p>
+<p>Responsive interfaces</p>
+<p>Application architecture</p>
+<p>Testing and debugging</p>
+<p>Computer Science &amp; Engineering graduate</p>
+<p>Python internship</p>
+<p>Full-stack development internship</p>
+<p>Junior web developer</p>
+<p>Design. Engineer. Automate. Keep learning.</p>
+<p>55 public repositories · 2 stars · 745 visible contributions from 2025-12-14 to 2026-12-14</p>
 </details>
-
-[![Daily graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
-
