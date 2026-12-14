@@ -1,7 +1,7 @@
 <div align="center">
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact.svg?v=8717d58f7344">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity.svg?v=8717d58f7344" width="100%" alt="SRIRAM P. · Full-stack developer">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact.svg?v=35aa3bee1a20">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity.svg?v=35aa3bee1a20" width="100%" alt="SRIRAM P. · Full-stack developer">
 </picture>
 <picture>
   <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-compact.svg?v=0f11b6c70d2f">
@@ -16,16 +16,16 @@
   <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature.svg?v=2ed2a54a7c80" width="100%" alt="Design. Engineer. Automate. Keep learning.">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact.svg?v=72e43f15fddb">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity.svg?v=72e43f15fddb" width="100%" alt="GitHub activity and latest public repositories">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact.svg?v=7d9170b8e580">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity.svg?v=7d9170b8e580" width="100%" alt="GitHub activity and latest public repositories">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact.svg?v=c09259841562">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city.svg?v=c09259841562" width="100%" alt="Isometric contribution city">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact.svg?v=939402c95f39">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city.svg?v=939402c95f39" width="100%" alt="Isometric contribution city">
 </picture>
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact.svg?v=98ed28aca2aa">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake.svg?v=98ed28aca2aa" width="100%" alt="Animated contribution calendar">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact.svg?v=78ff630c6e79">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake.svg?v=78ff630c6e79" width="100%" alt="Animated contribution calendar">
 </picture>
 <p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/glassmorphism-dashboard">Glassmorphism Dashboard</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a> · <a href="https://github.com/SRIRAM6369791334?tab=repositories">All repositories</a></p>
 </div>
@@ -52,5 +52,5 @@
 <p>Full-stack development internship</p>
 <p>Junior web developer</p>
 <p>Design. Engineer. Automate. Keep learning.</p>
-<p>55 public repositories · 2 stars · 749 visible contributions from 2025-12-14 to 2026-12-14</p>
+<p>55 public repositories · 2 stars · 750 visible contributions from 2025-12-14 to 2026-12-14</p>
 </details>
