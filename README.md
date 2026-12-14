@@ -1,33 +1,17 @@
 <div align="center">
 
-<img src="./assets/studio-hero.svg" width="100%" alt="Sriram P — engineering studio"/>
+<img src="./components/glass/hero.svg" width="100%" alt="Sriram P — full stack developer, web engineering, data systems and AI exploration"/>
 
-[![Portfolio source](https://img.shields.io/badge/PORTFOLIO-6366f1?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334/portfolio)
-[![Explore projects](https://img.shields.io/badge/EXPLORE_PROJECTS-0891b2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334?tab=repositories)
+<img src="./components/glass/experience-skills.svg" width="100%" alt="Technology skills, professional experience, internships and education"/>
 
-</div>
+<img src="./components/glass/projects-strengths.svg" width="100%" alt="Projects, strengths and developer milestones"/>
 
-## About
+<img src="./components/glass/footer.svg" width="100%" alt="Design, engineer, automate, keep learning"/>
 
-Full-stack developer building reliable applications, thoughtful interfaces and intelligent workflows. Exploring AI agent orchestration and creative web engineering.
-
-## Engineering toolkit
-
-<img src="./assets/capabilities.svg" width="100%" alt="Frontend, backend, data and automation capabilities"/>
-
-<div align="center">
-
-![Skills](https://skillicons.dev/icons?i=react,js,tailwind,php,laravel,nodejs,mysql,python,git,github&theme=dark&perline=10)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-8b83c9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334/portfolio)
+[![Projects](https://img.shields.io/badge/EXPLORE_PROJECTS-457e9e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SRIRAM6369791334?tab=repositories)
 
 </div>
-
-## Selected work
-
-[**Digital portfolio**](https://github.com/SRIRAM6369791334/portfolio) — Personal web showcase
-
-[**Explore public projects**](https://github.com/SRIRAM6369791334?tab=repositories) — Application development and experiments
-
-<img src="./assets/generated/missions.svg" width="100%" alt="Automatically updated public repository index"/>
 
 ## Contribution atlas
 
@@ -41,31 +25,12 @@ Full-stack developer building reliable applications, thoughtful interfaces and i
   <img alt="Animated contribution snake" src="./assets/generated/snake-light.svg" width="100%">
 </picture>
 
-<div align="center">
-
-[![Daily graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
-
-[Explore native contribution activity](https://github.com/SRIRAM6369791334#js-contribution-activity)
-
-</div>
-
-## Engineering lab
-
-<img src="./assets/workspace.svg" width="100%" alt="Concept illustration of build, test and automation workflows"/>
-
 <details>
-<summary>Explore the technology constellation</summary>
+<summary>Explore automatically updated public repositories</summary>
 
-<img src="./assets/technology-orbit.svg" width="100%" alt="Animated technology constellation"/>
+<img src="./assets/generated/missions.svg" width="100%" alt="Public repository index"/>
 
 </details>
 
-## Developer journey
+[![Daily graphics refresh](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml/badge.svg)](https://github.com/SRIRAM6369791334/SRIRAM6369791334/actions/workflows/profile-graphics.yml)
 
-<img src="./assets/journey.svg" width="100%" alt="Education, professional development, AI exploration and creative web journey"/>
-
-<div align="center">
-
-**DESIGN · ENGINEER · AUTOMATE**
-
-</div>
