@@ -12,7 +12,7 @@ const layouts = [compose(profile,data,false),compose(profile,data,true)];
 for (const [index,assets] of layouts.entries()) {
   for (const [id,expected] of Object.entries(assets)) {
     const file = './assets/generated/'+id+(index?'-compact':'')+'.svg';
-    assert(md.includes(file));
+    assert(md.includes('/main/'+file.slice(2)+'?v='));
     const svg = read(file);
     checkSvg(svg);
     assert(svg===expected,'Stale '+file);
