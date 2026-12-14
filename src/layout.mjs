@@ -95,4 +95,3 @@ picture,img{display:block;width:100%;height:auto}a{color:${c.cyan}}p,details{pad
 </style><body>${readme.replaceAll('./assets/','../assets/')}</body></html>`;
   return {readme,preview};
 }
-

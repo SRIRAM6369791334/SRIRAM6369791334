@@ -20,4 +20,3 @@ for attempt in 1 2 3; do
   sleep "$((attempt * 2))"
 done
 exit 1
-

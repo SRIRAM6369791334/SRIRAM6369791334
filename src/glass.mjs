@@ -120,4 +120,3 @@ export function graduationCrystal(def, material, x, y, size) {
     + flare(84, 16, 7, material)
     + flare(9, 65, 5, material), { class: 'float' }), { transform: `scale(${size / 100})` }));
 }
-

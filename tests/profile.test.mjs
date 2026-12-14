@@ -37,4 +37,3 @@ test('removed projects disappear from cards and links',()=>{
   assert(!assets.showcase.includes('>'+p.projects[0].name+'<'));
   assert(!pages(p,missing,assets).readme.includes('/'+p.projects[0].repo+'"'));
 });
-

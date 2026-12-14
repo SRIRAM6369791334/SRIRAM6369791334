@@ -70,4 +70,3 @@ export async function refresh(account) {
   }
   return validate({account,repos,days}, account);
 }
-

@@ -78,4 +78,3 @@ export function trim(value, limit) {
   const chars = Array.from(value);
   return chars.length > limit ? chars.slice(0, limit - 1).join('').trimEnd() + '…' : value;
 }
-

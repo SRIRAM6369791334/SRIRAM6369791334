@@ -39,4 +39,3 @@ with sync_playwright() as driver:
     page.goto(Path("assets/generated/snake.svg").resolve().as_uri())
     assert page.evaluate("document.getAnimations().length")>0
     browser.close()
-

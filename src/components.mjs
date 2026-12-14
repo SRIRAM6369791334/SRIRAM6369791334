@@ -93,4 +93,3 @@ export function progressBar(material, x, y, w, h, ratio) {
   return rect(x, y, w, h, h / 2, { fill: c.cell })
     + (ratio ? rect(x, y, Math.max(h, w * ratio), h, h / 2, { fill: material.spectrum, opacity: .91 }) : '');
 }
-

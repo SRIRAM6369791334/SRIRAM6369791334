@@ -9,4 +9,3 @@ createServer(async (req,res)=>{
     res.writeHead(200,{'Content-Type':file.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8'}).end(bytes);
   } catch { res.writeHead(404).end(); }
 }).listen(4173,'127.0.0.1',()=>console.log('http://127.0.0.1:4173/'));
-

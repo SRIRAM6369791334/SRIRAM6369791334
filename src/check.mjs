@@ -30,4 +30,3 @@ export function checkProfile(p) {
   assert(p.strengths.length<=3 && p.milestones.length<=4);
   for (const key of ['name','role','signature','location']) assert(typeof p[key]==='string' && p[key].trim());
 }
-

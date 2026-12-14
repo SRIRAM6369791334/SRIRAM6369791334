@@ -89,4 +89,3 @@ export function repositoryIndex(m,box,data) {
         + (i<rows.length-1?divider(24,y+12,box.w-48):'');
     }).join(''));
 }
-

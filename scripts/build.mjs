@@ -27,4 +27,3 @@ for (const [path,source] of files) {
   renameSync(path+'.tmp',path);
 }
 console.log('Rendered and checked',Object.keys(wide).length,'sections in two layouts.');
-

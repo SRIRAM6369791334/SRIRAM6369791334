@@ -154,4 +154,3 @@ export function signature(def, material, box, profile) {
 }
 
 export { usableProjects };
-
