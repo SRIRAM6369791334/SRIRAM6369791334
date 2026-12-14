@@ -1,7 +1,7 @@
 <div align="center">
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact-932ba94e71a0.svg">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-4f15dcc43ef1.svg" width="100%" alt="SRIRAM P. · Full-stack developer  |  AI explorer">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-compact-96c6712690cc.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/identity-9367c9a7e03f.svg" width="100%" alt="SRIRAM P. · Full-stack developer  |  AI explorer">
 </picture><picture>
   <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-compact-eeee8160680c.svg">
   <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/profile-35db73c1ccce.svg" width="100%" alt="Skills, experience, programming languages and education">
@@ -12,8 +12,8 @@
   <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-compact-f07d29621ae4.svg">
   <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-ca92d8b7b7ba.svg" width="100%" alt="Design with purpose. Engineer with precision. Automate with intelligence.">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact-b3d46bafd9ed.svg">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-0fefdcdfc2a6.svg" width="100%" alt="GitHub statistics, languages and contributions">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact-7a928b17b0d7.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-2f4ee94446e5.svg" width="100%" alt="GitHub statistics, languages and contributions">
 </picture>
 <p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/glassmorphism-dashboard">Glassmorphism Dashboard</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a> · <a href="https://github.com/SRIRAM6369791334?tab=repositories">All repositories</a></p>
 </div>
@@ -52,5 +52,5 @@
 <p>Junior web developer</p>
 <p>Design with purpose. Engineer with precision.
 Automate with intelligence.</p>
-<p>55 public repositories · 1 stars · 752 visible contributions from 2025-12-14 to 2026-12-14</p>
+<p>55 public repositories · 2 stars · 752 visible contributions from 2025-12-14 to 2026-12-14</p>
 </details>
