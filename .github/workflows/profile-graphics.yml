@@ -1,0 +1,39 @@
+name: Refresh profile graphics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 2 * * *'
+  push:
+    paths:
+      - '.github/workflows/profile-graphics.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-graphics
+  cancel-in-progress: false
+jobs:
+  graphics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/generated/snake-light.svg
+            assets/generated/snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate contribution city
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/city.py
+      - name: Save generated graphics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/generated
+          git diff --cached --quiet || (git commit -m 'Refresh public profile graphics' && git push)
