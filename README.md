@@ -18,13 +18,13 @@
   <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-compact-c4774afad55b.svg">
   <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/signature-e19854c45c13.svg" width="100%" alt="Design with purpose. Engineer with precision. Automate with intelligence.">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact-8d7bf065f06f.svg">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-e7dcaf00d1ea.svg" width="100%" alt="GitHub statistics, languages and contributions">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-compact-895e81120d8b.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/activity-0c30460ea9b1.svg" width="100%" alt="GitHub statistics, languages and contributions">
 </picture><picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact-abad9a400937.svg">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-fe7cf74a0175.svg" width="100%" alt="Isometric contribution city">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-compact-de372a1a6fd1.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/city-545fdde0e401.svg" width="100%" alt="Isometric contribution city">
 </picture>
-<p>Snapshot · 2026-12-18 18:21 UTC</p>
+<p>Snapshot · 2026-12-19 01:38 UTC</p>
 </div>
 
 <details>
@@ -32,8 +32,8 @@
 <p>0 followers · 702 commit contributions · Current streak 0 days · Longest streak 5 days · 756 contributions vs 13 in the prior 365 days</p>
 <p><a href="https://github.com/SRIRAM6369791334/mission-control-nai">AI agent orchestration (fork)</a> · <a href="https://github.com/SRIRAM6369791334/portfolio">Portfolio</a> · <a href="https://github.com/SRIRAM6369791334/customer-management-app">Customer Management App</a> · <a href="https://github.com/SRIRAM6369791334/SRIRAM6369791334">GitHub Profile</a></p>
 <picture>
-  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact-896c87d9bf71.svg">
-  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-5a674b410a85.svg" width="100%" alt="Animated contribution calendar and recent repositories">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-compact-65b35bc2eaa1.svg">
+  <img src="https://raw.githubusercontent.com/SRIRAM6369791334/SRIRAM6369791334/main/assets/generated/snake-556426751b9b.svg" width="100%" alt="Animated contribution calendar and recent repositories">
 </picture>
 <ul><li><a href="https://github.com/SRIRAM6369791334/gtms-new">gtms-new</a> · Blade · ★ 0 · 0 forks · Last push 2026-12-18</li>
 <li><a href="https://github.com/SRIRAM6369791334/Vels-agro">Vels-agro</a> · TypeScript · ★ 0 · 0 forks · Last push 2026-12-16</li>
@@ -66,5 +66,5 @@
 <p>Junior web developer</p>
 <p>Design with purpose. Engineer with precision.
 Automate with intelligence.</p>
-<p>55 public repositories · 2 stars · 756 visible contributions from 2025-12-19 to 2026-12-18</p>
+<p>55 public repositories · 2 stars · 756 visible contributions from 2025-12-20 to 2026-12-19</p>
 </details>
